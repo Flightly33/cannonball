@@ -2,3 +2,5 @@
 *.rbxl.lock
 sourcemap.json
 !CannonballDemo.rbxl
+__pycache__/
+*.pyc
