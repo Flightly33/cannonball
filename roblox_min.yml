@@ -23,3 +23,5 @@ globals:
   warn: {any: true}
   tick: {any: true}
   time: {any: true}
+  Random: {any: true}
+  RaycastParams: {any: true}
