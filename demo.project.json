@@ -1,0 +1,91 @@
+{
+  "name": "CannonballDemo",
+  "tree": {
+    "$className": "DataModel",
+    "ReplicatedStorage": {
+      "Tutorial": {
+        "$path": "src/shared/Tutorial"
+      },
+      "Eggs": {
+        "$path": "src/shared/Eggs"
+      }
+    },
+    "ServerScriptService": {
+      "Tutorial": {
+        "$path": "src/server/Tutorial"
+      },
+      "Eggs": {
+        "$path": "src/server/Eggs"
+      }
+    },
+    "StarterPlayer": {
+      "StarterPlayerScripts": {
+        "TutorialClient": {
+          "$path": "src/client/TutorialClient.client.luau"
+        },
+        "BoardJumpInput": {
+          "$path": "src/client/BoardJumpInput.client.luau"
+        },
+        "Eggs": {
+          "$path": "src/client/Eggs"
+        }
+      }
+    },
+    "Workspace": {
+      "$className": "Workspace",
+      "Baseplate": {
+        "$className": "Part",
+        "$properties": {
+          "Anchored": true,
+          "Size": [
+            512,
+            4,
+            512
+          ],
+          "Position": [
+            0,
+            -2,
+            0
+          ],
+          "Color": [
+            0.39,
+            0.78,
+            0.39
+          ],
+          "Material": "SmoothPlastic",
+          "TopSurface": "Smooth"
+        }
+      },
+      "SpawnLocation": {
+        "$className": "SpawnLocation",
+        "$properties": {
+          "Anchored": true,
+          "Size": [
+            8,
+            1,
+            8
+          ],
+          "Position": [
+            0,
+            0.5,
+            0
+          ],
+          "Color": [
+            0.0,
+            0.78,
+            1.0
+          ],
+          "TopSurface": "Smooth",
+          "Duration": 0
+        }
+      }
+    },
+    "Lighting": {
+      "$className": "Lighting",
+      "$properties": {
+        "ClockTime": 13.5,
+        "Brightness": 2.5
+      }
+    }
+  }
+}
