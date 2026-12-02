@@ -89,6 +89,7 @@ local function makePlayer(userId, name)
 	end
 	function p:WaitForChild(n) return p[n] end
 	function p:FindFirstChild(n) return p[n] end
+	function p:FindFirstChildOfClass(c) if c == "PlayerGui" then return p.PlayerGui end return nil end
 	return p
 end
 function Harness.addPlayer(userId, name, rig)
@@ -194,7 +195,9 @@ local function folderProxy(dir)
 	local proxy = {}
 	function proxy:WaitForChild(name) return proxy:FindFirstChild(name) or error("no module " .. dir .. name) end
 	function proxy:FindFirstChild(name)
-		if fs.isFile(dir .. name .. ".luau") then return { __path = dir .. name .. ".luau" } end
+		if fs.isFile(dir .. name .. ".luau") then
+			return { __path = dir .. name .. ".luau", IsA = function(_, c) return c == "ModuleScript" end }
+		end
 		if name == "Remotes" then return Harness.remotes end
 		return nil
 	end
@@ -216,13 +219,23 @@ Harness.remotes = setmetatable({}, { __index = function(t, k)
 	local r = remote(k); rawset(t, k, r); return r
 end })
 
+-- Real Instances placed here are returned by ReplicatedStorage:FindFirstChild (e.g. VFXTextures).
+Harness.rsChildren = {}
 local ReplicatedStorage = {
 	WaitForChild = function(_, name)
 		if name == "Eggs" then return folderProxy("src/shared/Eggs/") end
 		if name == "Tutorial" then return folderProxy("src/shared/Tutorial/") end
+		if name == "VFX" then return folderProxy("src/shared/VFX/") end
 		error("ReplicatedStorage has no " .. name)
 	end,
-	FindFirstChild = function() return nil end, -- no custom PetModels/EggModels
+	FindFirstChild = function(_, name)
+		if name == "VFX" and Harness.vfxEnabled then
+			local proxy = folderProxy("src/shared/VFX/")
+			proxy.IsA = function() return true end
+			return proxy
+		end
+		return Harness.rsChildren[name]
+	end,
 }
 
 local services = {

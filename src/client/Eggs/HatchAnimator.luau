@@ -30,6 +30,20 @@ local CameraShake = require(script.Parent:WaitForChild("CameraShake"))
 local T = Config.Timing
 local localPlayer = Players.LocalPlayer
 
+-- Optional VFX pack (ReplicatedStorage.VFX): nicer shards, sparkles and light rays when present.
+local VFX: any = nil
+do
+	local folder = ReplicatedStorage:FindFirstChild("VFX")
+	local mod = folder and folder:FindFirstChild("VFX")
+	if mod and mod:IsA("ModuleScript") then
+		local ok, result = pcall(require, mod)
+		VFX = if ok then result else nil
+	end
+end
+local function packTexture(name: string): string?
+	return if VFX then VFX.Texture(name) else nil
+end
+
 local HatchAnimator = {}
 
 -- Called with (text, color) for "X hatched a SECRET pet!" banners (set by EggClient).
@@ -207,8 +221,9 @@ local function buildHatch(info: HatchInfo, isOwner: boolean): Hatch
 		Transparency = NumberSequence.new(0.2, 1),
 	})
 
+	local shardTex = packTexture("shell_shards_variants")
 	local fragments = emitter(anchor, {
-		Texture = "",
+		Texture = shardTex or "",
 		Color = ColorSequence.new(eggDef.Color, eggDef.SpotColor),
 		LightEmission = 0,
 		Size = NumberSequence.new({ NumberSequenceKeypoint.new(0, 0.3), NumberSequenceKeypoint.new(1, 0.1) }),
@@ -220,6 +235,10 @@ local function buildHatch(info: HatchInfo, isOwner: boolean): Hatch
 		Rotation = NumberRange.new(0, 360),
 		Drag = 1,
 	})
+	if shardTex then
+		fragments.Size = NumberSequence.new({ NumberSequenceKeypoint.new(0, 0.55), NumberSequenceKeypoint.new(1, 0.3) })
+		VFX.ApplyFlipbook(fragments, "shell_shards_variants", true, "Random", 0)
+	end
 
 	local light = Instance.new("PointLight")
 	light.Color = rarity.Color
@@ -505,6 +524,7 @@ local function revealPet(h: Hatch)
 
 	-- Rarity sparkles that keep going during the reveal.
 	emitter(h.anchor, {
+		Texture = packTexture("sparkle_star") or SPARKLE_TEX,
 		Color = rarityColors(rarity),
 		Size = NumberSequence.new({ NumberSequenceKeypoint.new(0, 0.5), NumberSequenceKeypoint.new(1, 0) }),
 		Lifetime = NumberRange.new(0.7, 1.3),
@@ -550,6 +570,26 @@ local function revealPet(h: Hatch)
 		ray.Size = Vector3.new(0.35, 7 + rarity.Order, 0.05)
 		ray.Parent = h.folder
 		table.insert(h.rays, ray)
+	end
+
+	-- Rotating light-ray burst behind the pet (pack texture), Rare and up.
+	local raysTex = packTexture("reveal_rays")
+	if raysTex and rarity.Order >= 3 then
+		local raysGui = Instance.new("BillboardGui")
+		raysGui.Name = "RevealRays"
+		raysGui.Adornee = h.anchor
+		raysGui.Size = UDim2.fromScale(7 + rarity.Order, 7 + rarity.Order)
+		raysGui.LightInfluence = 0
+		raysGui.MaxDistance = 160
+		raysGui.Parent = h.folder
+		local img = Instance.new("ImageLabel")
+		img.Name = "Rays"
+		img.BackgroundTransparency = 1
+		img.Size = UDim2.fromScale(1, 1)
+		img.Image = raysTex
+		img.ImageColor3 = rarity.Color
+		img.ImageTransparency = 0.25
+		img.Parent = raysGui
 	end
 
 	-- Floating name + drop chance.
@@ -609,6 +649,11 @@ local function fadeOutReveal(h: Hatch)
 	end
 	for _, ray in h.rays do
 		TweenService:Create(ray, TweenInfo.new(0.35), { Transparency = 1 }):Play()
+	end
+	local raysGui = h.folder:FindFirstChild("RevealRays")
+	local raysImg = raysGui and raysGui:FindFirstChild("Rays")
+	if raysImg and raysImg:IsA("ImageLabel") then
+		TweenService:Create(raysImg, TweenInfo.new(0.35), { ImageTransparency = 1 }):Play()
 	end
 	TweenService:Create(h.light, TweenInfo.new(0.5), { Brightness = 0 }):Play()
 	for _, d in h.anchor:GetChildren() do
@@ -844,6 +889,13 @@ local function update(h: Hatch, t: number, dt: number)
 			local a = (i / #h.rays) * math.pi * 2 + rt * 0.8
 			local len = ray.Size.Y
 			ray.CFrame = facing * CFrame.Angles(0, 0, a) * CFrame.new(0, len / 2 + 0.8, 2)
+		end
+	end
+	local raysGui = h.folder:FindFirstChild("RevealRays")
+	if raysGui then
+		local img = raysGui:FindFirstChild("Rays") :: ImageLabel?
+		if img then
+			img.Rotation = rt * 25
 		end
 	end
 	if h.gradient then

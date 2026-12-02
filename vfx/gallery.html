@@ -1,0 +1,249 @@
+<title>Cannonball VFX Pack</title>
+<meta name="claude:viewport-fit-sides" content="cover">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Fredoka:wght@500;600;700&family=Nunito:wght@400;600;700&family=JetBrains+Mono:wght@400;600&display=swap">
+<style>
+/* Layout: a night-pool specimen wall. Every asset sits on its own dark "stage" so white, tintable
+   sprites read; a sticky splash-colour bar re-tints the whole wall live. */
+:root {
+  --bg: #061626;          /* pool at night */
+  --surface: #0b2238;     /* card */
+  --stage: #091b2e;       /* sprite backdrop */
+  --stage-check: #0d2540;
+  --line: #17395a;
+  --fg: #e9f7ff;
+  --muted: #8db1cb;
+  --accent: #3fd8ff;      /* pool cyan */
+  --hot: #ff8a5c;         /* coral, used sparingly */
+  --font-display: "Fredoka", "Nunito", system-ui, sans-serif;
+  --font-body: "Nunito", system-ui, -apple-system, "Segoe UI", sans-serif;
+  --font-mono: "JetBrains Mono", ui-monospace, "SFMono-Regular", Menlo, monospace;
+  color-scheme: dark;
+}
+* { box-sizing: border-box; }
+body { background: var(--bg); color: var(--fg); font-family: var(--font-body); font-size: 15px; line-height: 1.5; }
+body::before { content: ""; position: fixed; inset: 0 0 auto; height: env(safe-area-inset-top, 0px); z-index: 30; background: var(--bg); }
+.wrap { max-width: 1240px; margin: 0 auto; padding-left: max(16px, env(safe-area-inset-left, 0px)); padding-right: max(16px, env(safe-area-inset-right, 0px)); }
+header.hero { padding-block: 28px 18px; }
+.eyebrow { font-family: var(--font-mono); font-size: 12px; letter-spacing: .12em; text-transform: uppercase; color: var(--accent); }
+h1 { font-family: var(--font-display); font-weight: 700; font-size: clamp(30px, 6vw, 52px); line-height: 1.05; margin: 6px 0 10px; text-wrap: balance; }
+.lede { color: var(--muted); max-width: 66ch; margin: 0; }
+.stats { display: flex; flex-wrap: wrap; gap: 8px 18px; margin-top: 14px; font-family: var(--font-mono); font-size: 13px; color: var(--muted); }
+.stats b { color: var(--fg); font-weight: 600; }
+
+.bar { position: sticky; top: env(safe-area-inset-top, 0px); z-index: 20; background: color-mix(in srgb, var(--bg) 92%, transparent); backdrop-filter: blur(8px); border-bottom: 1px solid var(--line); }
+.bar .wrap { display: flex; flex-wrap: wrap; align-items: center; gap: 10px 16px; padding-block: 10px; }
+.bar-label { font-family: var(--font-mono); font-size: 11px; letter-spacing: .1em; text-transform: uppercase; color: var(--muted); }
+.swatches { display: flex; flex-wrap: wrap; gap: 6px; }
+.swatch { width: 30px; height: 30px; border-radius: 50%; border: 2px solid transparent; cursor: pointer; padding: 0; background: var(--c); box-shadow: inset 0 -3px 0 rgba(0,0,0,.25); }
+.swatch[data-rainbow] { background: conic-gradient(#ff5050, #ffc832, #5aeb5a, #3cbeff, #aa5aff, #ff50c8, #ff5050); }
+.swatch[aria-pressed="true"] { border-color: var(--fg); transform: scale(1.12); }
+.swatch:focus-visible, .chip:focus-visible, .toggle:focus-visible { outline: 2px solid var(--accent); outline-offset: 2px; }
+.theme-name { font-family: var(--font-display); font-weight: 600; min-width: 5.5em; }
+.toggle { margin-left: auto; font: 600 13px var(--font-body); color: var(--fg); background: var(--surface); border: 1px solid var(--line); border-radius: 999px; padding: 6px 12px; cursor: pointer; }
+nav.jump { display: flex; gap: 6px; overflow-x: auto; padding-block: 12px 4px; scrollbar-width: none; }
+.chip { flex: none; font: 600 13px var(--font-body); color: var(--muted); text-decoration: none; border: 1px solid var(--line); border-radius: 999px; padding: 5px 12px; white-space: nowrap; }
+.chip:hover { color: var(--fg); border-color: var(--accent); }
+
+section.cat { padding-block: 26px 6px; scroll-margin-top: 110px; }
+section.cat h2 { font-family: var(--font-display); font-weight: 600; font-size: 26px; margin: 0; }
+section.cat p.blurb { color: var(--muted); margin: 4px 0 14px; max-width: 70ch; }
+.grid { display: grid; grid-template-columns: repeat(auto-fill, minmax(min(100%, 220px), 1fr)); gap: 14px; }
+.card { background: var(--surface); border: 1px solid var(--line); border-radius: 14px; overflow: hidden; display: flex; flex-direction: column; min-width: 0; }
+.card.wide { grid-column: span 2; }
+@media (max-width: 520px) { .card.wide { grid-column: span 1; } }
+.stage { position: relative; aspect-ratio: 1 / 1; background-color: var(--stage); background-image: linear-gradient(45deg, var(--stage-check) 25%, transparent 25%, transparent 75%, var(--stage-check) 75%), linear-gradient(45deg, var(--stage-check) 25%, transparent 25%, transparent 75%, var(--stage-check) 75%); background-size: 22px 22px; background-position: 0 0, 11px 11px; max-width: 100%; }
+.stage.strip { aspect-ratio: 3 / 1; }
+.stage canvas, .stage img { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: contain; image-rendering: auto; }
+.meta { padding: 10px 12px 12px; display: flex; flex-direction: column; gap: 6px; min-width: 0; }
+.name { font-family: var(--font-mono); font-size: 13px; font-weight: 600; overflow-wrap: anywhere; }
+.tags { display: flex; flex-wrap: wrap; gap: 5px; }
+.tag { font-family: var(--font-mono); font-size: 11px; color: var(--muted); border: 1px solid var(--line); border-radius: 6px; padding: 1px 6px; font-variant-numeric: tabular-nums; }
+.tag.tint { color: var(--accent); border-color: color-mix(in srgb, var(--accent) 45%, var(--line)); }
+.tag.fb { color: var(--hot); border-color: color-mix(in srgb, var(--hot) 45%, var(--line)); }
+.usage { color: var(--muted); font-size: 13px; margin: 0; }
+footer { color: var(--muted); font-size: 13px; padding-block: 30px 40px; border-top: 1px solid var(--line); margin-top: 30px; }
+footer code { font-family: var(--font-mono); color: var(--fg); font-size: 12px; }
+@media (prefers-reduced-motion: reduce) { .swatch[aria-pressed="true"] { transform: none; } }
+</style>
+
+<header class="hero"><div class="wrap">
+  <div class="eyebrow">Cannonball Jump Simulator · VFX pack v1</div>
+  <h1>Cannonball VFX Pack</h1>
+  <p class="lede">Every texture, flipbook and mesh generated for the game: rendered in Blender, drawn as clean cartoon sprites, and ready for Roblox. Pick a splash colour to see how the tintable sprites recolour in game.</p>
+  <div class="stats" id="stats"></div>
+</div></header>
+
+<div class="bar"><div class="wrap">
+  <span class="bar-label">Splash colour</span>
+  <div class="swatches" id="swatches" role="group" aria-label="Splash colour"></div>
+  <span class="theme-name" id="themeName">Blue</span>
+  <button class="toggle" id="anim" type="button" aria-pressed="true">Pause flipbooks</button>
+</div></div>
+
+<main class="wrap">
+  <nav class="jump" id="jump" aria-label="Sections"></nav>
+  <div id="sections"></div>
+</main>
+<footer><div class="wrap">
+  Generated by <code>vfx/tools/build_textures.py</code> and <code>vfx/tools/blender_assets.py</code> (Blender 5.3, Cycles toon shading). Textures are white or grey where marked <span class="tag tint">tint</span>, so ParticleEmitter.Color recolours them. Flipbooks list their Roblox grid. Meshes are OBJ in studs, Y-up, front −Z.
+</div></footer>
+
+<script>
+const DATA = {"textures":[{"name":"aura_flame_tongue","file":"textures/aura_flame_tongue.png","category":"auras","kind":"particle","size":[128,256],"tintable":true,"usage":"Single rising flame tongue (1:2). Aura particles rising from the feet; fire/ghost auras."},{"name":"aura_ring_studs","file":"textures/aura_ring_studs.png","category":"auras","kind":"particle","size":[512,512],"tintable":true,"usage":"Ground ring of studs and runes. Flat under the player (Orientation = VelocityPerpendicular, RotSpeed 20) for auras, rebirth, level-ups."},{"name":"aura_wisp_strip","file":"textures/aura_wisp_strip.png","category":"auras","kind":"trail","size":[256,512],"tintable":true,"usage":"Rising flame wisps, seamless vertically. Beams from feet to head around the player, TextureMode Wrap, TextureSpeed 1-3, rarity/aura colour. The core of every aura."},{"name":"egg_crack_decal","file":"textures/egg_crack_decal.png","category":"eggs","kind":"decal","size":[512,512],"tintable":true,"usage":"Branching crack network (white). Decal on the egg mesh, Color3 = rarity colour, reveal by lowering Transparency as the egg shakes. Glows when Material Neon / LightInfluence 0."},{"name":"reveal_rays","file":"textures/reveal_rays.png","category":"eggs","kind":"particle","size":[512,512],"tintable":true,"usage":"12-ray light burst. Billboard behind a newly hatched pet (rotate slowly), rarity-tinted; world-unlock and record celebrations."},{"name":"shell_shards_variants","file":"textures/shell_shards_variants.png","category":"eggs","kind":"flipbook","size":[512,512],"tintable":true,"usage":"4 egg-shell shards. Grid2x2 Random + StartRandom, Framerate 0, high RotSpeed. Egg burst; tint with the egg colour.","flipbook":"Grid2x2","frames":4},{"name":"confetti_variants","file":"textures/confetti_variants.png","category":"magic","kind":"flipbook","size":[256,256],"tintable":false,"usage":"16 coloured confetti pieces. Grid4x4, Random + StartRandom, Framerate 0, RotSpeed for flutter. New records, level-ups, world unlocks.","flipbook":"Grid4x4","frames":16},{"name":"fire_flipbook","file":"textures/fire_flipbook.png","category":"magic","kind":"flipbook","size":[1024,1024],"tintable":false,"usage":"Cartoon flame loop, baked colours. Grid4x4 Loop. Fire splash colour, Meteor Cannonball, Volcano world torches, Fire aura.","flipbook":"Grid4x4","frames":16},{"name":"galaxy_dust","file":"textures/galaxy_dust.png","category":"magic","kind":"particle","size":[512,512],"tintable":false,"usage":"Baked nebula wisp with stars. Galaxy world ambience, Galaxy splash colour, Cosmic board."},{"name":"glow_orb","file":"textures/glow_orb.png","category":"magic","kind":"particle","size":[256,256],"tintable":true,"usage":"Soft radial glow. Light blooms, orbs, pet glow, aura cores."},{"name":"heart","file":"textures/heart.png","category":"magic","kind":"particle","size":[256,256],"tintable":true,"usage":"Cartoon heart. Pet happy reactions, likes, gifting."},{"name":"rainbow_ring","file":"textures/rainbow_ring.png","category":"magic","kind":"particle","size":[512,512],"tintable":false,"usage":"Baked rainbow ring. Rainbow Jump event, Rainbow splash colour, Secret hatch."},{"name":"smoke_puff_flipbook","file":"textures/smoke_puff_flipbook.png","category":"magic","kind":"flipbook","size":[1024,1024],"tintable":true,"usage":"Cartoon smoke puff expanding and dissolving. Grid4x4 OneShot. Landing dust, board launch puff, egg burst, Volcano steam (tint).","flipbook":"Grid4x4","frames":16},{"name":"sparkle_star","file":"textures/sparkle_star.png","category":"magic","kind":"particle","size":[256,256],"tintable":true,"usage":"4-point sparkle with glow. Rewards, rare pets, record-breaking jumps, shop rarity cards."},{"name":"stud","file":"textures/stud.png","category":"magic","kind":"particle","size":[256,256],"tintable":true,"usage":"Roblox-style stud in 3/4 view. Coin/stud bursts on rewards, stud trails, Stud aura. Tint gold."},{"name":"twinkle_flipbook","file":"textures/twinkle_flipbook.png","category":"magic","kind":"flipbook","size":[512,512],"tintable":true,"usage":"Twinkling, rotating star. Grid4x4 Loop. Galaxy ambience, Secret pets, night skies.","flipbook":"Grid4x4","frames":16},{"name":"pet_Axolotl","file":"textures/pet_Axolotl.png","category":"pets","kind":"pet_texture","size":[256,256],"tintable":false,"usage":"Baked colours for Axolotl (Epic). TextureID for meshes/pet_axolotl.obj."},{"name":"pet_CometCrab","file":"textures/pet_CometCrab.png","category":"pets","kind":"pet_texture","size":[256,256],"tintable":false,"usage":"Baked colours for Comet Crab (Rare). TextureID for meshes/pet_crab.obj."},{"name":"pet_Dolphin","file":"textures/pet_Dolphin.png","category":"pets","kind":"pet_texture","size":[256,256],"tintable":false,"usage":"Baked colours for Dolphin (Uncommon). TextureID for meshes/pet_fish.obj."},{"name":"pet_GoldenDuck","file":"textures/pet_GoldenDuck.png","category":"pets","kind":"pet_texture","size":[256,256],"tintable":false,"usage":"Baked colours for Golden Duck (Legendary). TextureID for meshes/pet_duck.obj."},{"name":"pet_GoldenFish","file":"textures/pet_GoldenFish.png","category":"pets","kind":"pet_texture","size":[256,256],"tintable":false,"usage":"Baked colours for Golden Fish (Legendary). TextureID for meshes/pet_fish.obj."},{"name":"pet_MiniWhale","file":"textures/pet_MiniWhale.png","category":"pets","kind":"pet_texture","size":[256,256],"tintable":false,"usage":"Baked colours for Mini Whale (Mythic). TextureID for meshes/pet_whale.obj."},{"name":"pet_NebulaJelly","file":"textures/pet_NebulaJelly.png","category":"pets","kind":"pet_texture","size":[256,256],"tintable":false,"usage":"Baked colours for Nebula Jelly (Epic). TextureID for meshes/pet_jelly.obj."},{"name":"pet_Penguin","file":"textures/pet_Penguin.png","category":"pets","kind":"pet_texture","size":[256,256],"tintable":false,"usage":"Baked colours for Penguin (Common). TextureID for meshes/pet_penguin.obj."},{"name":"pet_PoolCrab","file":"textures/pet_PoolCrab.png","category":"pets","kind":"pet_texture","size":[256,256],"tintable":false,"usage":"Baked colours for Pool Crab (Uncommon). TextureID for meshes/pet_crab.obj."},{"name":"pet_RainbowJellyfish","file":"textures/pet_RainbowJellyfish.png","category":"pets","kind":"pet_texture","size":[256,256],"tintable":false,"usage":"Baked colours for Rainbow Jellyfish (Secret). TextureID for meshes/pet_jelly.obj."},{"name":"pet_RubberDuck","file":"textures/pet_RubberDuck.png","category":"pets","kind":"pet_texture","size":[256,256],"tintable":false,"usage":"Baked colours for Rubber Duck (Common). TextureID for meshes/pet_duck.obj."},{"name":"pet_Shark","file":"textures/pet_Shark.png","category":"pets","kind":"pet_texture","size":[256,256],"tintable":false,"usage":"Baked colours for Shark (Rare). TextureID for meshes/pet_fish.obj."},{"name":"pet_Turtle","file":"textures/pet_Turtle.png","category":"pets","kind":"pet_texture","size":[256,256],"tintable":false,"usage":"Baked colours for Turtle (Rare). TextureID for meshes/pet_turtle.obj."},{"name":"pet_WaterBlob","file":"textures/pet_WaterBlob.png","category":"pets","kind":"pet_texture","size":[256,256],"tintable":false,"usage":"Baked colours for Water Blob (Epic). TextureID for meshes/pet_blob.obj."},{"name":"pet_icon_Axolotl","file":"textures/pet_icon_Axolotl.png","category":"pets","kind":"icon","size":[256,256],"tintable":false,"usage":"Inventory/shop icon for Axolotl (transparent PNG). ImageLabel instead of a ViewportFrame (much cheaper on mobile)."},{"name":"pet_icon_CometCrab","file":"textures/pet_icon_CometCrab.png","category":"pets","kind":"icon","size":[256,256],"tintable":false,"usage":"Inventory/shop icon for Comet Crab (transparent PNG). ImageLabel instead of a ViewportFrame (much cheaper on mobile)."},{"name":"pet_icon_Dolphin","file":"textures/pet_icon_Dolphin.png","category":"pets","kind":"icon","size":[256,256],"tintable":false,"usage":"Inventory/shop icon for Dolphin (transparent PNG). ImageLabel instead of a ViewportFrame (much cheaper on mobile)."},{"name":"pet_icon_GoldenDuck","file":"textures/pet_icon_GoldenDuck.png","category":"pets","kind":"icon","size":[256,256],"tintable":false,"usage":"Inventory/shop icon for Golden Duck (transparent PNG). ImageLabel instead of a ViewportFrame (much cheaper on mobile)."},{"name":"pet_icon_GoldenFish","file":"textures/pet_icon_GoldenFish.png","category":"pets","kind":"icon","size":[256,256],"tintable":false,"usage":"Inventory/shop icon for Golden Fish (transparent PNG). ImageLabel instead of a ViewportFrame (much cheaper on mobile)."},{"name":"pet_icon_MiniWhale","file":"textures/pet_icon_MiniWhale.png","category":"pets","kind":"icon","size":[256,256],"tintable":false,"usage":"Inventory/shop icon for Mini Whale (transparent PNG). ImageLabel instead of a ViewportFrame (much cheaper on mobile)."},{"name":"pet_icon_NebulaJelly","file":"textures/pet_icon_NebulaJelly.png","category":"pets","kind":"icon","size":[256,256],"tintable":false,"usage":"Inventory/shop icon for Nebula Jelly (transparent PNG). ImageLabel instead of a ViewportFrame (much cheaper on mobile)."},{"name":"pet_icon_Penguin","file":"textures/pet_icon_Penguin.png","category":"pets","kind":"icon","size":[256,256],"tintable":false,"usage":"Inventory/shop icon for Penguin (transparent PNG). ImageLabel instead of a ViewportFrame (much cheaper on mobile)."},{"name":"pet_icon_PoolCrab","file":"textures/pet_icon_PoolCrab.png","category":"pets","kind":"icon","size":[256,256],"tintable":false,"usage":"Inventory/shop icon for Pool Crab (transparent PNG). ImageLabel instead of a ViewportFrame (much cheaper on mobile)."},{"name":"pet_icon_RainbowJellyfish","file":"textures/pet_icon_RainbowJellyfish.png","category":"pets","kind":"icon","size":[256,256],"tintable":false,"usage":"Inventory/shop icon for Rainbow Jellyfish (transparent PNG). ImageLabel instead of a ViewportFrame (much cheaper on mobile)."},{"name":"pet_icon_RubberDuck","file":"textures/pet_icon_RubberDuck.png","category":"pets","kind":"icon","size":[256,256],"tintable":false,"usage":"Inventory/shop icon for Rubber Duck (transparent PNG). ImageLabel instead of a ViewportFrame (much cheaper on mobile)."},{"name":"pet_icon_Shark","file":"textures/pet_icon_Shark.png","category":"pets","kind":"icon","size":[256,256],"tintable":false,"usage":"Inventory/shop icon for Shark (transparent PNG). ImageLabel instead of a ViewportFrame (much cheaper on mobile)."},{"name":"pet_icon_Turtle","file":"textures/pet_icon_Turtle.png","category":"pets","kind":"icon","size":[256,256],"tintable":false,"usage":"Inventory/shop icon for Turtle (transparent PNG). ImageLabel instead of a ViewportFrame (much cheaper on mobile)."},{"name":"pet_icon_WaterBlob","file":"textures/pet_icon_WaterBlob.png","category":"pets","kind":"icon","size":[256,256],"tintable":false,"usage":"Inventory/shop icon for Water Blob (transparent PNG). ImageLabel instead of a ViewportFrame (much cheaper on mobile)."},{"name":"planet_candy","file":"textures/planet_candy.png","category":"planets","kind":"planet","size":[1024,512],"tintable":false,"usage":"Equirectangular planet map. Ball MeshPart / sphere mesh (planet_sphere.obj) TextureID; Galaxy world. Candy swirl with sprinkles."},{"name":"planet_gas_orange","file":"textures/planet_gas_orange.png","category":"planets","kind":"planet","size":[1024,512],"tintable":false,"usage":"Equirectangular planet map. Ball MeshPart / sphere mesh (planet_sphere.obj) TextureID; Galaxy world. Gas giant with storm spot."},{"name":"planet_ice","file":"textures/planet_ice.png","category":"planets","kind":"planet","size":[1024,512],"tintable":false,"usage":"Equirectangular planet map. Ball MeshPart / sphere mesh (planet_sphere.obj) TextureID; Galaxy world. Ice planet with polar caps."},{"name":"planet_lava","file":"textures/planet_lava.png","category":"planets","kind":"planet","size":[1024,512],"tintable":false,"usage":"Equirectangular planet map. Ball MeshPart / sphere mesh (planet_sphere.obj) TextureID; Galaxy world. Molten lava world."},{"name":"planet_moon","file":"textures/planet_moon.png","category":"planets","kind":"planet","size":[1024,512],"tintable":false,"usage":"Equirectangular planet map. Ball MeshPart / sphere mesh (planet_sphere.obj) TextureID; Galaxy world. Cratered moon."},{"name":"planet_ocean","file":"textures/planet_ocean.png","category":"planets","kind":"planet","size":[1024,512],"tintable":false,"usage":"Equirectangular planet map. Ball MeshPart / sphere mesh (planet_sphere.obj) TextureID; Galaxy world. Ocean world with islands and clouds."},{"name":"planet_ring_strip","file":"textures/planet_ring_strip.png","category":"planets","kind":"planet","size":[512,64],"tintable":true,"usage":"Planet ring bands (U = inner->outer radius). Texture for planet_ring.obj."},{"name":"planet_storm_purple","file":"textures/planet_storm_purple.png","category":"planets","kind":"planet","size":[1024,512],"tintable":false,"usage":"Equirectangular planet map. Ball MeshPart / sphere mesh (planet_sphere.obj) TextureID; Galaxy world. Purple storm giant."},{"name":"coin_spin_flipbook","file":"textures/coin_spin_flipbook.png","category":"rewards","kind":"flipbook","size":[512,512],"tintable":false,"usage":"Spinning gold stud coin. Grid4x4 Loop ~20fps. Coin bursts, reward popups (ImageLabel flipbook via ImageRectOffset), currency icons.","flipbook":"Grid4x4","frames":16},{"name":"gem_spin_flipbook","file":"textures/gem_spin_flipbook.png","category":"rewards","kind":"flipbook","size":[512,512],"tintable":true,"usage":"Spinning faceted gem (grey, tint any colour). Grid4x4 Loop. Gem rewards and rare drops.","flipbook":"Grid4x4","frames":16},{"name":"board_candy","file":"textures/board_candy.png","category":"skins","kind":"board","size":[512,256],"tintable":false,"usage":"Candy-cane diagonal stripes. Candy Board."},{"name":"board_crystal","file":"textures/board_crystal.png","category":"skins","kind":"board","size":[512,256],"tintable":false,"usage":"Icy faceted crystal. Crystal Board."},{"name":"board_galaxy","file":"textures/board_galaxy.png","category":"skins","kind":"board","size":[512,256],"tintable":false,"usage":"Nebula with stars. Galaxy/Cosmic Board."},{"name":"board_gold","file":"textures/board_gold.png","category":"skins","kind":"board","size":[512,256],"tintable":false,"usage":"Polished gold with studs. Gold Board."},{"name":"board_lava","file":"textures/board_lava.png","category":"skins","kind":"board","size":[512,256],"tintable":false,"usage":"Basalt with lava veins. Lava Board (pair with fire_flipbook particles)."},{"name":"board_neon","file":"textures/board_neon.png","category":"skins","kind":"board","size":[512,256],"tintable":false,"usage":"Dark board with glowing edges. Neon Board."},{"name":"board_rainbow","file":"textures/board_rainbow.png","category":"skins","kind":"board","size":[512,256],"tintable":false,"usage":"Rainbow bands. Rainbow Board."},{"name":"board_robotic","file":"textures/board_robotic.png","category":"skins","kind":"board","size":[512,256],"tintable":false,"usage":"Metal panels, rivets, hazard stripe. Robotic Board."},{"name":"board_tropical","file":"textures/board_tropical.png","category":"skins","kind":"board","size":[512,256],"tintable":false,"usage":"Teal/white stripes with mango trim. Poolside/Tropical Board."},{"name":"board_wood","file":"textures/board_wood.png","category":"skins","kind":"board","size":[512,256],"tintable":false,"usage":"Cartoon wooden planks with studs. Starter Board."},{"name":"pool_tile_candy","file":"textures/pool_tile_candy.png","category":"skins","kind":"tile","size":[512,512],"tintable":false,"usage":"Pink & white candy checker (seamless). Candy Pool skin."},{"name":"pool_tile_classic","file":"textures/pool_tile_classic.png","category":"skins","kind":"tile","size":[512,512],"tintable":false,"usage":"Classic pool mosaic (seamless). Texture on pool floor/walls, StudsPerTile 8."},{"name":"pool_tile_crystal","file":"textures/pool_tile_crystal.png","category":"skins","kind":"tile","size":[512,512],"tintable":false,"usage":"Icy crystal tiles (seamless). Crystal Pool skin."},{"name":"pool_tile_galaxy","file":"textures/pool_tile_galaxy.png","category":"skins","kind":"tile","size":[512,512],"tintable":false,"usage":"Deep-space tiles with stars (seamless). Galaxy Pool skin."},{"name":"pool_tile_gold","file":"textures/pool_tile_gold.png","category":"skins","kind":"tile","size":[512,512],"tintable":false,"usage":"Shiny gold tiles (seamless). Golden Pool skin."},{"name":"pool_tile_lava","file":"textures/pool_tile_lava.png","category":"skins","kind":"tile","size":[512,512],"tintable":false,"usage":"Basalt tiles with molten seams (seamless). Volcano world / Lava Pool skin."},{"name":"pool_tile_neon","file":"textures/pool_tile_neon.png","category":"skins","kind":"tile","size":[512,512],"tintable":false,"usage":"Dark tiles with glowing cyan grout (seamless). Neon Aqua world / Neon Pool skin."},{"name":"pool_tile_tropical","file":"textures/pool_tile_tropical.png","category":"skins","kind":"tile","size":[512,512],"tintable":false,"usage":"Tropical turquoise with coral/mango accents (seamless). Tropical Pool skin."},{"name":"trail_fire","file":"textures/trail_fire.png","category":"trails","kind":"trail","size":[512,128],"tintable":false,"usage":"Baked flame ribbon. Fire trail, Meteor event."},{"name":"trail_galaxy","file":"textures/trail_galaxy.png","category":"trails","kind":"trail","size":[512,128],"tintable":false,"usage":"Baked nebula ribbon with stars. Galaxy trail."},{"name":"trail_neon","file":"textures/trail_neon.png","category":"trails","kind":"trail","size":[512,128],"tintable":true,"usage":"Hot neon ribbon. Trail/Beam, tint any colour (Neon trail, Neon board)."},{"name":"trail_rainbow","file":"textures/trail_rainbow.png","category":"trails","kind":"trail","size":[512,128],"tintable":false,"usage":"Baked rainbow bands. Rainbow trail, Rainbow Jump event."},{"name":"trail_stars","file":"textures/trail_stars.png","category":"trails","kind":"trail","size":[512,128],"tintable":true,"usage":"Sparkle chain. Star trail, Secret pets."},{"name":"trail_studs","file":"textures/trail_studs.png","category":"trails","kind":"trail","size":[512,128],"tintable":true,"usage":"Row of studs. Stud trail (tint gold for VIP)."},{"name":"trail_water","file":"textures/trail_water.png","category":"trails","kind":"trail","size":[512,128],"tintable":true,"usage":"Wavy water ribbon with bubbles. Water/Splash trail; jump trail while launching."},{"name":"bubble","file":"textures/bubble.png","category":"water","kind":"particle","size":[256,256],"tintable":true,"usage":"Soap-style bubble with bright rim. Underwater bubbles, pool ambience, Bubble trail."},{"name":"foam_puff","file":"textures/foam_puff.png","category":"water","kind":"particle","size":[256,256],"tintable":true,"usage":"Bubbly foam cloud. White-water at impact, wake, landing foam ring."},{"name":"impact_flash","file":"textures/impact_flash.png","category":"water","kind":"particle","size":[256,256],"tintable":true,"usage":"Cartoon impact star. One-frame flash at water impact, hit sparks, egg burst."},{"name":"mist","file":"textures/mist.png","category":"water","kind":"particle","size":[256,256],"tintable":true,"usage":"Soft spray mist. Big-splash haze, waterfall spray, high-speed fall clouds."},{"name":"ripple_ring","file":"textures/ripple_ring.png","category":"water","kind":"particle","size":[512,512],"tintable":true,"usage":"Soft expanding ripple. Lay flat on the water (Orientation = VelocityPerpendicular, emit upward)."},{"name":"shockwave_ring","file":"textures/shockwave_ring.png","category":"water","kind":"particle","size":[512,512],"tintable":true,"usage":"Bright cartoon shockwave with toon band. Impact shockwave (flat), egg burst, level-up."},{"name":"splash_crown3d_flipbook","file":"textures/splash_crown3d_flipbook.png","category":"water","kind":"flipbook","size":[1024,1024],"tintable":true,"usage":"Blender-rendered 3/4-view water crown rising, flinging droplets and collapsing (grey, tintable). Grid4x4 OneShot, billboard at the impact point. The hero splash layer.","flipbook":"Grid4x4","frames":16},{"name":"splash_crown_flipbook","file":"textures/splash_crown_flipbook.png","category":"water","kind":"flipbook","size":[1024,1024],"tintable":true,"usage":"2D side-view water crown rising, flinging droplets, collapsing. Grid4x4 OneShot. (See splash_crown3d_flipbook for the Blender-rendered 3/4-view version.)","flipbook":"Grid4x4","frames":16},{"name":"splash_spray_burst","file":"textures/splash_spray_burst.png","category":"water","kind":"flipbook","size":[1024,1024],"tintable":true,"usage":"Droplet fan bursting up and out. FlipbookLayout Grid4x4, FlipbookMode OneShot. Emit 1-3 large particles at impact (Size 6-30 depending on splash power).","flipbook":"Grid4x4","frames":16},{"name":"water_caustics_tile","file":"textures/water_caustics_tile.png","category":"water","kind":"tile","size":[512,512],"tintable":true,"usage":"Seamless caustic light network (white). Two Texture objects on the pool floor scrolling in different directions (OffsetStudsU/V), Transparency 0.4: instantly beautiful pools."},{"name":"water_column_flipbook","file":"textures/water_column_flipbook.png","category":"water","kind":"flipbook","size":[512,1024],"tintable":true,"usage":"Tall water jet that shoots up and pinches into blobs (1:2 frames). Grid4x4 OneShot. Mid/late-game splash layer 4; use 3-6 around the impact for Massive splashes.","flipbook":"Grid4x4","frames":16},{"name":"water_droplet","file":"textures/water_droplet.png","category":"water","kind":"particle","size":[256,256],"tintable":true,"usage":"Single cartoon droplet. Splash spray, falling drops (Orientation = VelocityParallel)."},{"name":"water_droplets_variants","file":"textures/water_droplets_variants.png","category":"water","kind":"flipbook","size":[512,512],"tintable":true,"usage":"4 droplet shapes. FlipbookLayout Grid2x2, FlipbookMode Random, FlipbookStartRandom = true, FlipbookFramerate 0 for a random static shape per particle.","flipbook":"Grid2x2","frames":4},{"name":"air_ring","file":"textures/air_ring.png","category":"wind","kind":"particle","size":[512,512],"tintable":true,"usage":"Motion-blurred air ring. Spawn flat around a fast-falling player every ~0.15s and scale up."},{"name":"energy_streak","file":"textures/energy_streak.png","category":"wind","kind":"particle","size":[512,128],"tintable":true,"usage":"Hot-core energy streak. High/Extreme wind tier, Meteor Cannonball, launch boost."},{"name":"lightning_variants","file":"textures/lightning_variants.png","category":"wind","kind":"flipbook","size":[512,512],"tintable":true,"usage":"4 forked bolts. Grid2x2 Random + StartRandom, Framerate 0..30 for flicker. Extreme wind tier, Mythic hatch, rebirth.","flipbook":"Grid2x2","frames":4},{"name":"speed_lines_overlay","file":"textures/speed_lines_overlay.png","category":"wind","kind":"screen","size":[1024,1024],"tintable":true,"usage":"Anime speed lines with a clear centre. Full-screen ImageLabel (ScaleType Stretch) faded in by fall speed; rotate slightly every frame for energy."},{"name":"wind_curl_flipbook","file":"textures/wind_curl_flipbook.png","category":"wind","kind":"flipbook","size":[1024,1024],"tintable":true,"usage":"Cartoon wind stroke that travels and curls. Grid4x4 OneShot. Sky world ambience, launch puffs.","flipbook":"Grid4x4","frames":16},{"name":"wind_streak","file":"textures/wind_streak.png","category":"wind","kind":"particle","size":[512,128],"tintable":true,"usage":"Tapered air streak (head on the right). ParticleEmitter with Orientation = VelocityParallel around a falling player; also a Beam texture."},{"name":"wind_swirl_strip","file":"textures/wind_swirl_strip.png","category":"wind","kind":"trail","size":[512,128],"tintable":true,"usage":"Seamless (horizontal) wavy wind bands. Beam texture with TextureMode Wrap + TextureSpeed for spiralling wind around the player; texture for the wind_spiral mesh."}],"meshes":[{"name":"aura_shell","file":"meshes/aura_shell.obj","category":"auras","kind":"mesh","triangles":1536,"usage":"Open flame-shaped shell (radius 1, height 3.2), cylindrical UVs. TextureID = aura_wisp_strip, Transparency 0.2, Material Neon/ForceField, spin slowly around the player. Double-sided.","preview":"previews/mesh_aura_shell.png"},{"name":"diving_board","file":"meshes/diving_board.obj","category":"boards","kind":"mesh","triangles":1308,"usage":"Studded diving board plank, 16 x 4 x 0.6 studs (+0.2 studs), length along X. Planar top-down UVs: TextureID = any board_* skin. Pivot at centre; hinge end at -X.","preview":"previews/mesh_diving_board.png"},{"name":"egg","file":"meshes/egg.obj","category":"eggs","kind":"mesh","triangles":4900,"usage":"Smooth egg (2.4 x 3 x 2.4 studs), spherical UVs. TextureID = egg_crack_decal for a cracked overlay (second, slightly larger MeshPart), or tint via Color.","preview":"previews/mesh_egg.png"},{"name":"egg_shell_bottom","file":"meshes/egg_shell_bottom.obj","category":"eggs","kind":"mesh","triangles":5600,"usage":"Lower shell half with zig-zag edge. Stays, wobbles, fades at the burst.","preview":"previews/mesh_egg_shell_bottom.png"},{"name":"egg_shell_top","file":"meshes/egg_shell_top.obj","category":"eggs","kind":"mesh","triangles":5600,"usage":"Upper shell half with zig-zag break edge and thickness. Fly up/out at the burst.","preview":"previews/mesh_egg_shell_top.png"},{"name":"pet_axolotl","file":"meshes/pet_axolotl.obj","category":"pets","kind":"mesh","triangles":3862,"usage":"Soft toy Axolotl body (voxel-remeshed, eyes included), front = -Z. Pair with the matching pet_<Id> texture. Replaces the part-built pet in EggModels.","shape":"Axolotl","preview":"previews/mesh_pet_axolotl.png"},{"name":"pet_blob","file":"meshes/pet_blob.obj","category":"pets","kind":"mesh","triangles":3554,"usage":"Soft toy Blob body (voxel-remeshed, eyes included), front = -Z. Pair with the matching pet_<Id> texture. Replaces the part-built pet in EggModels.","shape":"Blob","preview":"previews/mesh_pet_blob.png"},{"name":"pet_crab","file":"meshes/pet_crab.obj","category":"pets","kind":"mesh","triangles":3970,"usage":"Soft toy Crab body (voxel-remeshed, eyes included), front = -Z. Pair with the matching pet_<Id> texture. Replaces the part-built pet in EggModels.","shape":"Crab","preview":"previews/mesh_pet_crab.png"},{"name":"pet_duck","file":"meshes/pet_duck.obj","category":"pets","kind":"mesh","triangles":4618,"usage":"Soft toy Duck body (voxel-remeshed, eyes included), front = -Z. Pair with the matching pet_<Id> texture. Replaces the part-built pet in EggModels.","shape":"Duck","preview":"previews/mesh_pet_duck.png"},{"name":"pet_fish","file":"meshes/pet_fish.obj","category":"pets","kind":"mesh","triangles":3358,"usage":"Soft toy Fish body (voxel-remeshed, eyes included), front = -Z. Pair with the matching pet_<Id> texture. Replaces the part-built pet in EggModels.","shape":"Fish","preview":"previews/mesh_pet_fish.png"},{"name":"pet_jelly","file":"meshes/pet_jelly.obj","category":"pets","kind":"mesh","triangles":3390,"usage":"Soft toy Jelly body (voxel-remeshed, eyes included), front = -Z. Pair with the matching pet_<Id> texture. Replaces the part-built pet in EggModels.","shape":"Jelly","preview":"previews/mesh_pet_jelly.png"},{"name":"pet_penguin","file":"meshes/pet_penguin.obj","category":"pets","kind":"mesh","triangles":3726,"usage":"Soft toy Penguin body (voxel-remeshed, eyes included), front = -Z. Pair with the matching pet_<Id> texture. Replaces the part-built pet in EggModels.","shape":"Penguin","preview":"previews/mesh_pet_penguin.png"},{"name":"pet_turtle","file":"meshes/pet_turtle.obj","category":"pets","kind":"mesh","triangles":4366,"usage":"Soft toy Turtle body (voxel-remeshed, eyes included), front = -Z. Pair with the matching pet_<Id> texture. Replaces the part-built pet in EggModels.","shape":"Turtle","preview":"previews/mesh_pet_turtle.png"},{"name":"pet_whale","file":"meshes/pet_whale.obj","category":"pets","kind":"mesh","triangles":5518,"usage":"Soft toy Whale body (voxel-remeshed, eyes included), front = -Z. Pair with the matching pet_<Id> texture. Replaces the part-built pet in EggModels.","shape":"Whale","preview":"previews/mesh_pet_whale.png"},{"name":"planet_ring","file":"meshes/planet_ring.obj","category":"planets","kind":"mesh","triangles":192,"usage":"Flat planet ring (inner 1.35, outer 2.3): U = radius, so TextureID = planet_ring_strip. Double-sided; tilt ~20 degrees.","preview":"previews/mesh_planet_ring.png"},{"name":"planet_sphere","file":"meshes/planet_sphere.obj","category":"planets","kind":"mesh","triangles":2208,"usage":"UV sphere (radius 1) with equirectangular UVs: TextureID = any planet_* texture. Scale up to 100-2000 studs for the Galaxy world skyline; spin slowly.","preview":"previews/mesh_planet_sphere.png"},{"name":"gem","file":"meshes/gem.obj","category":"rewards","kind":"mesh","triangles":32,"usage":"Faceted gem (diameter 2). Gem rewards; Material Glass/Neon, any colour.","preview":"previews/mesh_gem.png"},{"name":"stud_coin","file":"meshes/stud_coin.obj","category":"rewards","kind":"mesh","triangles":820,"usage":"Stud coin (diameter 2, faces front/back). Coin bursts and pickups; Material Metal, Color gold.","preview":"previews/mesh_stud_coin.png"},{"name":"splash_crown","file":"meshes/splash_crown.obj","category":"water","kind":"mesh","triangles":6120,"usage":"Stylised water crown with droplets (radius ~1.6, height ~1). MeshPart, Material Glass or SmoothPlastic + Transparency 0.15, tween Size up and Transparency to 1 at impact.","preview":"previews/mesh_splash_crown.png"},{"name":"water_column","file":"meshes/water_column.obj","category":"water","kind":"mesh","triangles":2376,"usage":"Water jet with head blob (height ~5.5). Scale Y from 0 to full over 0.25s at impact, then fade. Use several for Massive splashes.","preview":"previews/mesh_water_column.png"},{"name":"water_wave_ring","file":"meshes/water_wave_ring.obj","category":"water","kind":"mesh","triangles":1920,"usage":"Raised circular wave crest (radius 1). Lay on the water, tween Size outward + fade: the expanding shockwave wave. Planar UVs, so shockwave_ring/ripple_ring textures also fit.","preview":"previews/mesh_water_wave_ring.png"},{"name":"wind_ring","file":"meshes/wind_ring.obj","category":"wind","kind":"mesh","triangles":1024,"usage":"Thin air ring (radius 1). Spawn around a fast fall, tween Size + fade.","preview":"previews/mesh_wind_ring.png"},{"name":"wind_spiral","file":"meshes/wind_spiral.obj","category":"wind","kind":"mesh","triangles":320,"usage":"2.5-turn helix ribbon (radius 1.3, height 4), U runs along the ribbon (tiles 4x). Weld around the falling player, spin it, TextureID = wind_swirl_strip / trail textures. Double-sided needed: set the MeshPart's DoubleSided in the importer.","preview":"previews/mesh_wind_spiral.png"}],"sections":[{"id":"water","title":"Water & splash","blurb":"The splash is the reward. Layered sprites and flipbooks that scale from a plop to a tidal explosion."},{"id":"wind","title":"Wind & speed","blurb":"Builds around the falling player: streaks, air rings, swirl bands, energy and lightning."},{"id":"magic","title":"Magic & rewards","blurb":"Sparkles, studs, confetti, smoke and cartoon fire for rewards, records and rare moments."},{"id":"rewards","title":"Coins & gems","blurb":"Blender-rendered spinning currency for bursts and reward popups."},{"id":"eggs","title":"Egg hatching","blurb":"Cracks, shell shards and light rays for the in-world hatch."},{"id":"auras","title":"Auras","blurb":"Rising wisps and stud-rune rings for cosmetic auras."},{"id":"trails","title":"Trails","blurb":"Seamless ribbons for jump trails (TextureMode Wrap)."},{"id":"skins","title":"Pool & board skins","blurb":"Seamless pool tiles and diving-board skins."},{"id":"planets","title":"Planets","blurb":"Equirectangular maps for the Galaxy world skyline."},{"id":"pets","title":"Pets","blurb":"Soft-toy pets: baked colour textures and transparent inventory icons."}],"themes":[{"name":"Blue","color":"#4fb8ff"},{"name":"Aqua","color":"#38e6dc"},{"name":"Purple","color":"#a46bff"},{"name":"Pink","color":"#ff6fc4"},{"name":"Orange","color":"#ff9a3c"},{"name":"Green","color":"#5fe06a"},{"name":"Gold","color":"#ffcf3a"},{"name":"Rainbow","color":"rainbow"},{"name":"Galaxy","color":"#c45cff"},{"name":"Neon","color":"#3dffff"},{"name":"Toxic","color":"#a6ff3a"},{"name":"Fire","color":"#ff6a2a"},{"name":"White","color":"#ffffff"}],"planetPreviews":["previews/preview_planet_candy.png","previews/preview_planet_gas_orange.png","previews/preview_planet_ice.png","previews/preview_planet_lava.png","previews/preview_planet_moon.png","previews/preview_planet_ocean.png","previews/preview_planet_storm_purple.png"]};
+const GRID = { Grid2x2: 2, Grid4x4: 4, Grid8x8: 8 };
+const RANDOM_LIKE = /variants|confetti/;
+let tint = "#4fb8ff", rainbow = false, playing = true;
+const reduceMotion = window.matchMedia("(prefers-reduced-motion: reduce)").matches;
+if (reduceMotion) playing = false;
+
+// ---- header stats
+const flipbooks = DATA.textures.filter(t => t.flipbook).length;
+const tris = DATA.meshes.reduce((a, m) => a + m.triangles, 0);
+document.getElementById("stats").innerHTML =
+  `<span><b>${DATA.textures.length}</b> textures</span><span><b>${flipbooks}</b> flipbooks</span>` +
+  `<span><b>${DATA.meshes.length}</b> meshes</span><span><b>${tris.toLocaleString()}</b> triangles total</span>`;
+
+// ---- swatches
+const sw = document.getElementById("swatches");
+DATA.themes.forEach((t, i) => {
+  const b = document.createElement("button");
+  b.className = "swatch"; b.type = "button"; b.title = t.name; b.setAttribute("aria-label", t.name);
+  b.setAttribute("aria-pressed", i === 0 ? "true" : "false");
+  if (t.color === "rainbow") b.dataset.rainbow = "1"; else b.style.setProperty("--c", t.color);
+  b.addEventListener("click", () => {
+    sw.querySelectorAll(".swatch").forEach(x => x.setAttribute("aria-pressed", "false"));
+    b.setAttribute("aria-pressed", "true");
+    rainbow = t.color === "rainbow"; tint = rainbow ? "#ff5050" : t.color;
+    document.getElementById("themeName").textContent = t.name;
+    retintAll();
+  });
+  sw.appendChild(b);
+});
+const animBtn = document.getElementById("anim");
+animBtn.textContent = playing ? "Pause flipbooks" : "Play flipbooks";
+animBtn.setAttribute("aria-pressed", String(playing));
+animBtn.addEventListener("click", () => {
+  playing = !playing; animBtn.textContent = playing ? "Pause flipbooks" : "Play flipbooks";
+  animBtn.setAttribute("aria-pressed", String(playing));
+});
+
+// ---- cards
+const sprites = [];
+function tag(text, cls) { const s = document.createElement("span"); s.className = "tag" + (cls ? " " + cls : ""); s.textContent = text; return s; }
+function card(title, tags, usage, wide) {
+  const c = document.createElement("article"); c.className = "card" + (wide ? " wide" : "");
+  const stage = document.createElement("div"); stage.className = "stage"; c.appendChild(stage);
+  const meta = document.createElement("div"); meta.className = "meta";
+  const n = document.createElement("div"); n.className = "name"; n.textContent = title; meta.appendChild(n);
+  const tg = document.createElement("div"); tg.className = "tags"; tags.forEach(t => tg.appendChild(t)); meta.appendChild(tg);
+  if (usage) { const u = document.createElement("p"); u.className = "usage"; u.textContent = usage; meta.appendChild(u); }
+  c.appendChild(meta);
+  return { el: c, stage };
+}
+
+function textureCard(t) {
+  const strip = t.size[0] / t.size[1] >= 2.5;
+  const tags = [tag(`${t.size[0]}×${t.size[1]}`)];
+  if (t.flipbook) tags.push(tag(`${t.flipbook} · ${t.frames}f`, "fb"));
+  if (t.tintable) tags.push(tag("tint", "tint"));
+  tags.push(tag(t.kind));
+  const { el, stage } = card(t.name, tags, t.usage, strip);
+  if (strip) stage.classList.add("strip");
+  const canvas = document.createElement("canvas");
+  stage.appendChild(canvas);
+  const img = new Image();
+  img.decoding = "async";
+  img.src = t.file;
+  const s = { t, img, canvas, tinted: null, frame: 0, acc: Math.random(), grid: GRID[t.flipbook] || 1, loaded: false };
+  img.onload = () => { s.loaded = true; sizeCanvas(s); retint(s); draw(s); };
+  sprites.push(s);
+  return el;
+}
+
+function sizeCanvas(s) {
+  const g = s.grid;
+  const fw = s.img.naturalWidth / g, fh = s.img.naturalHeight / g;
+  s.canvas.width = Math.min(512, fw); s.canvas.height = Math.round(s.canvas.width * fh / fw);
+}
+
+function retint(s) {
+  if (!s.loaded) return;
+  const w = s.img.naturalWidth, h = s.img.naturalHeight;
+  if (!s.t.tintable) { s.tinted = s.img; return; }
+  const c = s.tinted instanceof HTMLCanvasElement ? s.tinted : document.createElement("canvas");
+  c.width = w; c.height = h;
+  const x = c.getContext("2d");
+  x.globalCompositeOperation = "source-over"; x.clearRect(0, 0, w, h);
+  x.drawImage(s.img, 0, 0);
+  x.globalCompositeOperation = "multiply"; x.fillStyle = tint; x.fillRect(0, 0, w, h);
+  x.globalCompositeOperation = "destination-in"; x.drawImage(s.img, 0, 0);
+  s.tinted = c;
+}
+function retintAll() { sprites.forEach(s => { retint(s); draw(s); }); }
+
+function draw(s) {
+  if (!s.loaded || !s.tinted) return;
+  const g = s.grid, fw = s.img.naturalWidth / g, fh = s.img.naturalHeight / g;
+  const total = s.t.frames || 1;
+  const f = Math.min(s.frame, total - 1);
+  const ctx = s.canvas.getContext("2d");
+  ctx.clearRect(0, 0, s.canvas.width, s.canvas.height);
+  ctx.drawImage(s.tinted, (f % g) * fw, Math.floor(f / g) * fh, fw, fh, 0, 0, s.canvas.width, s.canvas.height);
+}
+
+let last = performance.now(), hue = 0;
+function tick(now) {
+  const dt = Math.min(0.1, (now - last) / 1000); last = now;
+  if (rainbow) {
+    hue = (hue + dt * 90) % 360; tint = `hsl(${hue} 95% 62%)`;
+    if (Math.floor(hue) % 6 === 0) retintAll();
+  }
+  if (playing) {
+    for (const s of sprites) {
+      if (s.grid === 1 || !s.loaded) continue;
+      const total = s.t.frames || 1;
+      const fps = RANDOM_LIKE.test(s.t.name) ? 2 : 18;
+      s.acc += dt * fps;
+      const loopLen = total + (RANDOM_LIKE.test(s.t.name) ? 0 : 6); // hold the last frame briefly
+      const next = Math.floor(s.acc) % loopLen;
+      if (next !== s.frame) { s.frame = next; draw(s); }
+    }
+  }
+  requestAnimationFrame(tick);
+}
+requestAnimationFrame(tick);
+
+// ---- sections
+const root = document.getElementById("sections");
+const jump = document.getElementById("jump");
+function addSection(id, title, blurb, cards) {
+  if (!cards.length) return;
+  const sec = document.createElement("section"); sec.className = "cat"; sec.id = id;
+  sec.innerHTML = `<h2></h2><p class="blurb"></p>`;
+  sec.querySelector("h2").textContent = title; sec.querySelector(".blurb").textContent = blurb;
+  const grid = document.createElement("div"); grid.className = "grid";
+  cards.forEach(c => grid.appendChild(c)); sec.appendChild(grid); root.appendChild(sec);
+  const a = document.createElement("a"); a.className = "chip"; a.href = "#" + id; a.textContent = title;
+  jump.appendChild(a);
+}
+for (const s of DATA.sections) {
+  let items = DATA.textures.filter(t => t.category === s.id);
+  if (s.id === "pets") items = items.filter(t => t.kind === "icon").concat(items.filter(t => t.kind !== "icon"));
+  addSection(s.id, s.title, s.blurb, items.map(textureCard));
+  if (s.id === "planets") {
+    const shots = DATA.planetPreviews.map(src => {
+      const { el, stage } = card(src.split("/").pop().replace(".png", "").replace("preview_", ""), [tag("Blender render")], null);
+      const im = document.createElement("img"); im.src = src; im.alt = "Rendered planet"; im.loading = "lazy"; stage.appendChild(im);
+      return el;
+    });
+    addSection("planet-renders", "Planets, rendered", "The same maps on the planet_sphere mesh with toon shading and rings.", shots);
+  }
+}
+const meshCards = DATA.meshes.map(m => {
+  const { el, stage } = card(m.name, [tag(`${m.triangles.toLocaleString()} tris`), tag(m.category)], m.usage);
+  if (m.preview) { const im = document.createElement("img"); im.src = m.preview; im.alt = m.name + " mesh preview"; im.loading = "lazy"; stage.appendChild(im); }
+  return el;
+});
+addSection("meshes", "3D meshes", "OBJ files in studs (Y-up, front −Z) for MeshParts. Previews are rendered from the exported files themselves.", meshCards);
+</script>

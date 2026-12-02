@@ -1,0 +1,1415 @@
+{
+  "textures": [
+    {
+      "name": "aura_flame_tongue",
+      "file": "textures/aura_flame_tongue.png",
+      "category": "auras",
+      "kind": "particle",
+      "size": [
+        128,
+        256
+      ],
+      "tintable": true,
+      "usage": "Single rising flame tongue (1:2). Aura particles rising from the feet; fire/ghost auras."
+    },
+    {
+      "name": "aura_ring_studs",
+      "file": "textures/aura_ring_studs.png",
+      "category": "auras",
+      "kind": "particle",
+      "size": [
+        512,
+        512
+      ],
+      "tintable": true,
+      "usage": "Ground ring of studs and runes. Flat under the player (Orientation = VelocityPerpendicular, RotSpeed 20) for auras, rebirth, level-ups."
+    },
+    {
+      "name": "aura_wisp_strip",
+      "file": "textures/aura_wisp_strip.png",
+      "category": "auras",
+      "kind": "trail",
+      "size": [
+        256,
+        512
+      ],
+      "tintable": true,
+      "usage": "Rising flame wisps, seamless vertically. Beams from feet to head around the player, TextureMode Wrap, TextureSpeed 1-3, rarity/aura colour. The core of every aura."
+    },
+    {
+      "name": "egg_crack_decal",
+      "file": "textures/egg_crack_decal.png",
+      "category": "eggs",
+      "kind": "decal",
+      "size": [
+        512,
+        512
+      ],
+      "tintable": true,
+      "usage": "Branching crack network (white). Decal on the egg mesh, Color3 = rarity colour, reveal by lowering Transparency as the egg shakes. Glows when Material Neon / LightInfluence 0."
+    },
+    {
+      "name": "reveal_rays",
+      "file": "textures/reveal_rays.png",
+      "category": "eggs",
+      "kind": "particle",
+      "size": [
+        512,
+        512
+      ],
+      "tintable": true,
+      "usage": "12-ray light burst. Billboard behind a newly hatched pet (rotate slowly), rarity-tinted; world-unlock and record celebrations."
+    },
+    {
+      "name": "shell_shards_variants",
+      "file": "textures/shell_shards_variants.png",
+      "category": "eggs",
+      "kind": "flipbook",
+      "size": [
+        512,
+        512
+      ],
+      "tintable": true,
+      "usage": "4 egg-shell shards. Grid2x2 Random + StartRandom, Framerate 0, high RotSpeed. Egg burst; tint with the egg colour.",
+      "flipbook": "Grid2x2",
+      "frames": 4
+    },
+    {
+      "name": "confetti_variants",
+      "file": "textures/confetti_variants.png",
+      "category": "magic",
+      "kind": "flipbook",
+      "size": [
+        256,
+        256
+      ],
+      "tintable": false,
+      "usage": "16 coloured confetti pieces. Grid4x4, Random + StartRandom, Framerate 0, RotSpeed for flutter. New records, level-ups, world unlocks.",
+      "flipbook": "Grid4x4",
+      "frames": 16
+    },
+    {
+      "name": "fire_flipbook",
+      "file": "textures/fire_flipbook.png",
+      "category": "magic",
+      "kind": "flipbook",
+      "size": [
+        1024,
+        1024
+      ],
+      "tintable": false,
+      "usage": "Cartoon flame loop, baked colours. Grid4x4 Loop. Fire splash colour, Meteor Cannonball, Volcano world torches, Fire aura.",
+      "flipbook": "Grid4x4",
+      "frames": 16
+    },
+    {
+      "name": "galaxy_dust",
+      "file": "textures/galaxy_dust.png",
+      "category": "magic",
+      "kind": "particle",
+      "size": [
+        512,
+        512
+      ],
+      "tintable": false,
+      "usage": "Baked nebula wisp with stars. Galaxy world ambience, Galaxy splash colour, Cosmic board."
+    },
+    {
+      "name": "glow_orb",
+      "file": "textures/glow_orb.png",
+      "category": "magic",
+      "kind": "particle",
+      "size": [
+        256,
+        256
+      ],
+      "tintable": true,
+      "usage": "Soft radial glow. Light blooms, orbs, pet glow, aura cores."
+    },
+    {
+      "name": "heart",
+      "file": "textures/heart.png",
+      "category": "magic",
+      "kind": "particle",
+      "size": [
+        256,
+        256
+      ],
+      "tintable": true,
+      "usage": "Cartoon heart. Pet happy reactions, likes, gifting."
+    },
+    {
+      "name": "rainbow_ring",
+      "file": "textures/rainbow_ring.png",
+      "category": "magic",
+      "kind": "particle",
+      "size": [
+        512,
+        512
+      ],
+      "tintable": false,
+      "usage": "Baked rainbow ring. Rainbow Jump event, Rainbow splash colour, Secret hatch."
+    },
+    {
+      "name": "smoke_puff_flipbook",
+      "file": "textures/smoke_puff_flipbook.png",
+      "category": "magic",
+      "kind": "flipbook",
+      "size": [
+        1024,
+        1024
+      ],
+      "tintable": true,
+      "usage": "Cartoon smoke puff expanding and dissolving. Grid4x4 OneShot. Landing dust, board launch puff, egg burst, Volcano steam (tint).",
+      "flipbook": "Grid4x4",
+      "frames": 16
+    },
+    {
+      "name": "sparkle_star",
+      "file": "textures/sparkle_star.png",
+      "category": "magic",
+      "kind": "particle",
+      "size": [
+        256,
+        256
+      ],
+      "tintable": true,
+      "usage": "4-point sparkle with glow. Rewards, rare pets, record-breaking jumps, shop rarity cards."
+    },
+    {
+      "name": "stud",
+      "file": "textures/stud.png",
+      "category": "magic",
+      "kind": "particle",
+      "size": [
+        256,
+        256
+      ],
+      "tintable": true,
+      "usage": "Roblox-style stud in 3/4 view. Coin/stud bursts on rewards, stud trails, Stud aura. Tint gold."
+    },
+    {
+      "name": "twinkle_flipbook",
+      "file": "textures/twinkle_flipbook.png",
+      "category": "magic",
+      "kind": "flipbook",
+      "size": [
+        512,
+        512
+      ],
+      "tintable": true,
+      "usage": "Twinkling, rotating star. Grid4x4 Loop. Galaxy ambience, Secret pets, night skies.",
+      "flipbook": "Grid4x4",
+      "frames": 16
+    },
+    {
+      "name": "pet_Axolotl",
+      "file": "textures/pet_Axolotl.png",
+      "category": "pets",
+      "kind": "pet_texture",
+      "size": [
+        256,
+        256
+      ],
+      "tintable": false,
+      "usage": "Baked colours for Axolotl (Epic). TextureID for meshes/pet_axolotl.obj."
+    },
+    {
+      "name": "pet_CometCrab",
+      "file": "textures/pet_CometCrab.png",
+      "category": "pets",
+      "kind": "pet_texture",
+      "size": [
+        256,
+        256
+      ],
+      "tintable": false,
+      "usage": "Baked colours for Comet Crab (Rare). TextureID for meshes/pet_crab.obj."
+    },
+    {
+      "name": "pet_Dolphin",
+      "file": "textures/pet_Dolphin.png",
+      "category": "pets",
+      "kind": "pet_texture",
+      "size": [
+        256,
+        256
+      ],
+      "tintable": false,
+      "usage": "Baked colours for Dolphin (Uncommon). TextureID for meshes/pet_fish.obj."
+    },
+    {
+      "name": "pet_GoldenDuck",
+      "file": "textures/pet_GoldenDuck.png",
+      "category": "pets",
+      "kind": "pet_texture",
+      "size": [
+        256,
+        256
+      ],
+      "tintable": false,
+      "usage": "Baked colours for Golden Duck (Legendary). TextureID for meshes/pet_duck.obj."
+    },
+    {
+      "name": "pet_GoldenFish",
+      "file": "textures/pet_GoldenFish.png",
+      "category": "pets",
+      "kind": "pet_texture",
+      "size": [
+        256,
+        256
+      ],
+      "tintable": false,
+      "usage": "Baked colours for Golden Fish (Legendary). TextureID for meshes/pet_fish.obj."
+    },
+    {
+      "name": "pet_MiniWhale",
+      "file": "textures/pet_MiniWhale.png",
+      "category": "pets",
+      "kind": "pet_texture",
+      "size": [
+        256,
+        256
+      ],
+      "tintable": false,
+      "usage": "Baked colours for Mini Whale (Mythic). TextureID for meshes/pet_whale.obj."
+    },
+    {
+      "name": "pet_NebulaJelly",
+      "file": "textures/pet_NebulaJelly.png",
+      "category": "pets",
+      "kind": "pet_texture",
+      "size": [
+        256,
+        256
+      ],
+      "tintable": false,
+      "usage": "Baked colours for Nebula Jelly (Epic). TextureID for meshes/pet_jelly.obj."
+    },
+    {
+      "name": "pet_Penguin",
+      "file": "textures/pet_Penguin.png",
+      "category": "pets",
+      "kind": "pet_texture",
+      "size": [
+        256,
+        256
+      ],
+      "tintable": false,
+      "usage": "Baked colours for Penguin (Common). TextureID for meshes/pet_penguin.obj."
+    },
+    {
+      "name": "pet_PoolCrab",
+      "file": "textures/pet_PoolCrab.png",
+      "category": "pets",
+      "kind": "pet_texture",
+      "size": [
+        256,
+        256
+      ],
+      "tintable": false,
+      "usage": "Baked colours for Pool Crab (Uncommon). TextureID for meshes/pet_crab.obj."
+    },
+    {
+      "name": "pet_RainbowJellyfish",
+      "file": "textures/pet_RainbowJellyfish.png",
+      "category": "pets",
+      "kind": "pet_texture",
+      "size": [
+        256,
+        256
+      ],
+      "tintable": false,
+      "usage": "Baked colours for Rainbow Jellyfish (Secret). TextureID for meshes/pet_jelly.obj."
+    },
+    {
+      "name": "pet_RubberDuck",
+      "file": "textures/pet_RubberDuck.png",
+      "category": "pets",
+      "kind": "pet_texture",
+      "size": [
+        256,
+        256
+      ],
+      "tintable": false,
+      "usage": "Baked colours for Rubber Duck (Common). TextureID for meshes/pet_duck.obj."
+    },
+    {
+      "name": "pet_Shark",
+      "file": "textures/pet_Shark.png",
+      "category": "pets",
+      "kind": "pet_texture",
+      "size": [
+        256,
+        256
+      ],
+      "tintable": false,
+      "usage": "Baked colours for Shark (Rare). TextureID for meshes/pet_fish.obj."
+    },
+    {
+      "name": "pet_Turtle",
+      "file": "textures/pet_Turtle.png",
+      "category": "pets",
+      "kind": "pet_texture",
+      "size": [
+        256,
+        256
+      ],
+      "tintable": false,
+      "usage": "Baked colours for Turtle (Rare). TextureID for meshes/pet_turtle.obj."
+    },
+    {
+      "name": "pet_WaterBlob",
+      "file": "textures/pet_WaterBlob.png",
+      "category": "pets",
+      "kind": "pet_texture",
+      "size": [
+        256,
+        256
+      ],
+      "tintable": false,
+      "usage": "Baked colours for Water Blob (Epic). TextureID for meshes/pet_blob.obj."
+    },
+    {
+      "name": "pet_icon_Axolotl",
+      "file": "textures/pet_icon_Axolotl.png",
+      "category": "pets",
+      "kind": "icon",
+      "size": [
+        256,
+        256
+      ],
+      "tintable": false,
+      "usage": "Inventory/shop icon for Axolotl (transparent PNG). ImageLabel instead of a ViewportFrame (much cheaper on mobile)."
+    },
+    {
+      "name": "pet_icon_CometCrab",
+      "file": "textures/pet_icon_CometCrab.png",
+      "category": "pets",
+      "kind": "icon",
+      "size": [
+        256,
+        256
+      ],
+      "tintable": false,
+      "usage": "Inventory/shop icon for Comet Crab (transparent PNG). ImageLabel instead of a ViewportFrame (much cheaper on mobile)."
+    },
+    {
+      "name": "pet_icon_Dolphin",
+      "file": "textures/pet_icon_Dolphin.png",
+      "category": "pets",
+      "kind": "icon",
+      "size": [
+        256,
+        256
+      ],
+      "tintable": false,
+      "usage": "Inventory/shop icon for Dolphin (transparent PNG). ImageLabel instead of a ViewportFrame (much cheaper on mobile)."
+    },
+    {
+      "name": "pet_icon_GoldenDuck",
+      "file": "textures/pet_icon_GoldenDuck.png",
+      "category": "pets",
+      "kind": "icon",
+      "size": [
+        256,
+        256
+      ],
+      "tintable": false,
+      "usage": "Inventory/shop icon for Golden Duck (transparent PNG). ImageLabel instead of a ViewportFrame (much cheaper on mobile)."
+    },
+    {
+      "name": "pet_icon_GoldenFish",
+      "file": "textures/pet_icon_GoldenFish.png",
+      "category": "pets",
+      "kind": "icon",
+      "size": [
+        256,
+        256
+      ],
+      "tintable": false,
+      "usage": "Inventory/shop icon for Golden Fish (transparent PNG). ImageLabel instead of a ViewportFrame (much cheaper on mobile)."
+    },
+    {
+      "name": "pet_icon_MiniWhale",
+      "file": "textures/pet_icon_MiniWhale.png",
+      "category": "pets",
+      "kind": "icon",
+      "size": [
+        256,
+        256
+      ],
+      "tintable": false,
+      "usage": "Inventory/shop icon for Mini Whale (transparent PNG). ImageLabel instead of a ViewportFrame (much cheaper on mobile)."
+    },
+    {
+      "name": "pet_icon_NebulaJelly",
+      "file": "textures/pet_icon_NebulaJelly.png",
+      "category": "pets",
+      "kind": "icon",
+      "size": [
+        256,
+        256
+      ],
+      "tintable": false,
+      "usage": "Inventory/shop icon for Nebula Jelly (transparent PNG). ImageLabel instead of a ViewportFrame (much cheaper on mobile)."
+    },
+    {
+      "name": "pet_icon_Penguin",
+      "file": "textures/pet_icon_Penguin.png",
+      "category": "pets",
+      "kind": "icon",
+      "size": [
+        256,
+        256
+      ],
+      "tintable": false,
+      "usage": "Inventory/shop icon for Penguin (transparent PNG). ImageLabel instead of a ViewportFrame (much cheaper on mobile)."
+    },
+    {
+      "name": "pet_icon_PoolCrab",
+      "file": "textures/pet_icon_PoolCrab.png",
+      "category": "pets",
+      "kind": "icon",
+      "size": [
+        256,
+        256
+      ],
+      "tintable": false,
+      "usage": "Inventory/shop icon for Pool Crab (transparent PNG). ImageLabel instead of a ViewportFrame (much cheaper on mobile)."
+    },
+    {
+      "name": "pet_icon_RainbowJellyfish",
+      "file": "textures/pet_icon_RainbowJellyfish.png",
+      "category": "pets",
+      "kind": "icon",
+      "size": [
+        256,
+        256
+      ],
+      "tintable": false,
+      "usage": "Inventory/shop icon for Rainbow Jellyfish (transparent PNG). ImageLabel instead of a ViewportFrame (much cheaper on mobile)."
+    },
+    {
+      "name": "pet_icon_RubberDuck",
+      "file": "textures/pet_icon_RubberDuck.png",
+      "category": "pets",
+      "kind": "icon",
+      "size": [
+        256,
+        256
+      ],
+      "tintable": false,
+      "usage": "Inventory/shop icon for Rubber Duck (transparent PNG). ImageLabel instead of a ViewportFrame (much cheaper on mobile)."
+    },
+    {
+      "name": "pet_icon_Shark",
+      "file": "textures/pet_icon_Shark.png",
+      "category": "pets",
+      "kind": "icon",
+      "size": [
+        256,
+        256
+      ],
+      "tintable": false,
+      "usage": "Inventory/shop icon for Shark (transparent PNG). ImageLabel instead of a ViewportFrame (much cheaper on mobile)."
+    },
+    {
+      "name": "pet_icon_Turtle",
+      "file": "textures/pet_icon_Turtle.png",
+      "category": "pets",
+      "kind": "icon",
+      "size": [
+        256,
+        256
+      ],
+      "tintable": false,
+      "usage": "Inventory/shop icon for Turtle (transparent PNG). ImageLabel instead of a ViewportFrame (much cheaper on mobile)."
+    },
+    {
+      "name": "pet_icon_WaterBlob",
+      "file": "textures/pet_icon_WaterBlob.png",
+      "category": "pets",
+      "kind": "icon",
+      "size": [
+        256,
+        256
+      ],
+      "tintable": false,
+      "usage": "Inventory/shop icon for Water Blob (transparent PNG). ImageLabel instead of a ViewportFrame (much cheaper on mobile)."
+    },
+    {
+      "name": "planet_candy",
+      "file": "textures/planet_candy.png",
+      "category": "planets",
+      "kind": "planet",
+      "size": [
+        1024,
+        512
+      ],
+      "tintable": false,
+      "usage": "Equirectangular planet map. Ball MeshPart / sphere mesh (planet_sphere.obj) TextureID; Galaxy world. Candy swirl with sprinkles."
+    },
+    {
+      "name": "planet_gas_orange",
+      "file": "textures/planet_gas_orange.png",
+      "category": "planets",
+      "kind": "planet",
+      "size": [
+        1024,
+        512
+      ],
+      "tintable": false,
+      "usage": "Equirectangular planet map. Ball MeshPart / sphere mesh (planet_sphere.obj) TextureID; Galaxy world. Gas giant with storm spot."
+    },
+    {
+      "name": "planet_ice",
+      "file": "textures/planet_ice.png",
+      "category": "planets",
+      "kind": "planet",
+      "size": [
+        1024,
+        512
+      ],
+      "tintable": false,
+      "usage": "Equirectangular planet map. Ball MeshPart / sphere mesh (planet_sphere.obj) TextureID; Galaxy world. Ice planet with polar caps."
+    },
+    {
+      "name": "planet_lava",
+      "file": "textures/planet_lava.png",
+      "category": "planets",
+      "kind": "planet",
+      "size": [
+        1024,
+        512
+      ],
+      "tintable": false,
+      "usage": "Equirectangular planet map. Ball MeshPart / sphere mesh (planet_sphere.obj) TextureID; Galaxy world. Molten lava world."
+    },
+    {
+      "name": "planet_moon",
+      "file": "textures/planet_moon.png",
+      "category": "planets",
+      "kind": "planet",
+      "size": [
+        1024,
+        512
+      ],
+      "tintable": false,
+      "usage": "Equirectangular planet map. Ball MeshPart / sphere mesh (planet_sphere.obj) TextureID; Galaxy world. Cratered moon."
+    },
+    {
+      "name": "planet_ocean",
+      "file": "textures/planet_ocean.png",
+      "category": "planets",
+      "kind": "planet",
+      "size": [
+        1024,
+        512
+      ],
+      "tintable": false,
+      "usage": "Equirectangular planet map. Ball MeshPart / sphere mesh (planet_sphere.obj) TextureID; Galaxy world. Ocean world with islands and clouds."
+    },
+    {
+      "name": "planet_ring_strip",
+      "file": "textures/planet_ring_strip.png",
+      "category": "planets",
+      "kind": "planet",
+      "size": [
+        512,
+        64
+      ],
+      "tintable": true,
+      "usage": "Planet ring bands (U = inner->outer radius). Texture for planet_ring.obj."
+    },
+    {
+      "name": "planet_storm_purple",
+      "file": "textures/planet_storm_purple.png",
+      "category": "planets",
+      "kind": "planet",
+      "size": [
+        1024,
+        512
+      ],
+      "tintable": false,
+      "usage": "Equirectangular planet map. Ball MeshPart / sphere mesh (planet_sphere.obj) TextureID; Galaxy world. Purple storm giant."
+    },
+    {
+      "name": "coin_spin_flipbook",
+      "file": "textures/coin_spin_flipbook.png",
+      "category": "rewards",
+      "kind": "flipbook",
+      "size": [
+        512,
+        512
+      ],
+      "tintable": false,
+      "usage": "Spinning gold stud coin. Grid4x4 Loop ~20fps. Coin bursts, reward popups (ImageLabel flipbook via ImageRectOffset), currency icons.",
+      "flipbook": "Grid4x4",
+      "frames": 16
+    },
+    {
+      "name": "gem_spin_flipbook",
+      "file": "textures/gem_spin_flipbook.png",
+      "category": "rewards",
+      "kind": "flipbook",
+      "size": [
+        512,
+        512
+      ],
+      "tintable": true,
+      "usage": "Spinning faceted gem (grey, tint any colour). Grid4x4 Loop. Gem rewards and rare drops.",
+      "flipbook": "Grid4x4",
+      "frames": 16
+    },
+    {
+      "name": "board_candy",
+      "file": "textures/board_candy.png",
+      "category": "skins",
+      "kind": "board",
+      "size": [
+        512,
+        256
+      ],
+      "tintable": false,
+      "usage": "Candy-cane diagonal stripes. Candy Board."
+    },
+    {
+      "name": "board_crystal",
+      "file": "textures/board_crystal.png",
+      "category": "skins",
+      "kind": "board",
+      "size": [
+        512,
+        256
+      ],
+      "tintable": false,
+      "usage": "Icy faceted crystal. Crystal Board."
+    },
+    {
+      "name": "board_galaxy",
+      "file": "textures/board_galaxy.png",
+      "category": "skins",
+      "kind": "board",
+      "size": [
+        512,
+        256
+      ],
+      "tintable": false,
+      "usage": "Nebula with stars. Galaxy/Cosmic Board."
+    },
+    {
+      "name": "board_gold",
+      "file": "textures/board_gold.png",
+      "category": "skins",
+      "kind": "board",
+      "size": [
+        512,
+        256
+      ],
+      "tintable": false,
+      "usage": "Polished gold with studs. Gold Board."
+    },
+    {
+      "name": "board_lava",
+      "file": "textures/board_lava.png",
+      "category": "skins",
+      "kind": "board",
+      "size": [
+        512,
+        256
+      ],
+      "tintable": false,
+      "usage": "Basalt with lava veins. Lava Board (pair with fire_flipbook particles)."
+    },
+    {
+      "name": "board_neon",
+      "file": "textures/board_neon.png",
+      "category": "skins",
+      "kind": "board",
+      "size": [
+        512,
+        256
+      ],
+      "tintable": false,
+      "usage": "Dark board with glowing edges. Neon Board."
+    },
+    {
+      "name": "board_rainbow",
+      "file": "textures/board_rainbow.png",
+      "category": "skins",
+      "kind": "board",
+      "size": [
+        512,
+        256
+      ],
+      "tintable": false,
+      "usage": "Rainbow bands. Rainbow Board."
+    },
+    {
+      "name": "board_robotic",
+      "file": "textures/board_robotic.png",
+      "category": "skins",
+      "kind": "board",
+      "size": [
+        512,
+        256
+      ],
+      "tintable": false,
+      "usage": "Metal panels, rivets, hazard stripe. Robotic Board."
+    },
+    {
+      "name": "board_tropical",
+      "file": "textures/board_tropical.png",
+      "category": "skins",
+      "kind": "board",
+      "size": [
+        512,
+        256
+      ],
+      "tintable": false,
+      "usage": "Teal/white stripes with mango trim. Poolside/Tropical Board."
+    },
+    {
+      "name": "board_wood",
+      "file": "textures/board_wood.png",
+      "category": "skins",
+      "kind": "board",
+      "size": [
+        512,
+        256
+      ],
+      "tintable": false,
+      "usage": "Cartoon wooden planks with studs. Starter Board."
+    },
+    {
+      "name": "pool_tile_candy",
+      "file": "textures/pool_tile_candy.png",
+      "category": "skins",
+      "kind": "tile",
+      "size": [
+        512,
+        512
+      ],
+      "tintable": false,
+      "usage": "Pink & white candy checker (seamless). Candy Pool skin."
+    },
+    {
+      "name": "pool_tile_classic",
+      "file": "textures/pool_tile_classic.png",
+      "category": "skins",
+      "kind": "tile",
+      "size": [
+        512,
+        512
+      ],
+      "tintable": false,
+      "usage": "Classic pool mosaic (seamless). Texture on pool floor/walls, StudsPerTile 8."
+    },
+    {
+      "name": "pool_tile_crystal",
+      "file": "textures/pool_tile_crystal.png",
+      "category": "skins",
+      "kind": "tile",
+      "size": [
+        512,
+        512
+      ],
+      "tintable": false,
+      "usage": "Icy crystal tiles (seamless). Crystal Pool skin."
+    },
+    {
+      "name": "pool_tile_galaxy",
+      "file": "textures/pool_tile_galaxy.png",
+      "category": "skins",
+      "kind": "tile",
+      "size": [
+        512,
+        512
+      ],
+      "tintable": false,
+      "usage": "Deep-space tiles with stars (seamless). Galaxy Pool skin."
+    },
+    {
+      "name": "pool_tile_gold",
+      "file": "textures/pool_tile_gold.png",
+      "category": "skins",
+      "kind": "tile",
+      "size": [
+        512,
+        512
+      ],
+      "tintable": false,
+      "usage": "Shiny gold tiles (seamless). Golden Pool skin."
+    },
+    {
+      "name": "pool_tile_lava",
+      "file": "textures/pool_tile_lava.png",
+      "category": "skins",
+      "kind": "tile",
+      "size": [
+        512,
+        512
+      ],
+      "tintable": false,
+      "usage": "Basalt tiles with molten seams (seamless). Volcano world / Lava Pool skin."
+    },
+    {
+      "name": "pool_tile_neon",
+      "file": "textures/pool_tile_neon.png",
+      "category": "skins",
+      "kind": "tile",
+      "size": [
+        512,
+        512
+      ],
+      "tintable": false,
+      "usage": "Dark tiles with glowing cyan grout (seamless). Neon Aqua world / Neon Pool skin."
+    },
+    {
+      "name": "pool_tile_tropical",
+      "file": "textures/pool_tile_tropical.png",
+      "category": "skins",
+      "kind": "tile",
+      "size": [
+        512,
+        512
+      ],
+      "tintable": false,
+      "usage": "Tropical turquoise with coral/mango accents (seamless). Tropical Pool skin."
+    },
+    {
+      "name": "trail_fire",
+      "file": "textures/trail_fire.png",
+      "category": "trails",
+      "kind": "trail",
+      "size": [
+        512,
+        128
+      ],
+      "tintable": false,
+      "usage": "Baked flame ribbon. Fire trail, Meteor event."
+    },
+    {
+      "name": "trail_galaxy",
+      "file": "textures/trail_galaxy.png",
+      "category": "trails",
+      "kind": "trail",
+      "size": [
+        512,
+        128
+      ],
+      "tintable": false,
+      "usage": "Baked nebula ribbon with stars. Galaxy trail."
+    },
+    {
+      "name": "trail_neon",
+      "file": "textures/trail_neon.png",
+      "category": "trails",
+      "kind": "trail",
+      "size": [
+        512,
+        128
+      ],
+      "tintable": true,
+      "usage": "Hot neon ribbon. Trail/Beam, tint any colour (Neon trail, Neon board)."
+    },
+    {
+      "name": "trail_rainbow",
+      "file": "textures/trail_rainbow.png",
+      "category": "trails",
+      "kind": "trail",
+      "size": [
+        512,
+        128
+      ],
+      "tintable": false,
+      "usage": "Baked rainbow bands. Rainbow trail, Rainbow Jump event."
+    },
+    {
+      "name": "trail_stars",
+      "file": "textures/trail_stars.png",
+      "category": "trails",
+      "kind": "trail",
+      "size": [
+        512,
+        128
+      ],
+      "tintable": true,
+      "usage": "Sparkle chain. Star trail, Secret pets."
+    },
+    {
+      "name": "trail_studs",
+      "file": "textures/trail_studs.png",
+      "category": "trails",
+      "kind": "trail",
+      "size": [
+        512,
+        128
+      ],
+      "tintable": true,
+      "usage": "Row of studs. Stud trail (tint gold for VIP)."
+    },
+    {
+      "name": "trail_water",
+      "file": "textures/trail_water.png",
+      "category": "trails",
+      "kind": "trail",
+      "size": [
+        512,
+        128
+      ],
+      "tintable": true,
+      "usage": "Wavy water ribbon with bubbles. Water/Splash trail; jump trail while launching."
+    },
+    {
+      "name": "bubble",
+      "file": "textures/bubble.png",
+      "category": "water",
+      "kind": "particle",
+      "size": [
+        256,
+        256
+      ],
+      "tintable": true,
+      "usage": "Soap-style bubble with bright rim. Underwater bubbles, pool ambience, Bubble trail."
+    },
+    {
+      "name": "foam_puff",
+      "file": "textures/foam_puff.png",
+      "category": "water",
+      "kind": "particle",
+      "size": [
+        256,
+        256
+      ],
+      "tintable": true,
+      "usage": "Bubbly foam cloud. White-water at impact, wake, landing foam ring."
+    },
+    {
+      "name": "impact_flash",
+      "file": "textures/impact_flash.png",
+      "category": "water",
+      "kind": "particle",
+      "size": [
+        256,
+        256
+      ],
+      "tintable": true,
+      "usage": "Cartoon impact star. One-frame flash at water impact, hit sparks, egg burst."
+    },
+    {
+      "name": "mist",
+      "file": "textures/mist.png",
+      "category": "water",
+      "kind": "particle",
+      "size": [
+        256,
+        256
+      ],
+      "tintable": true,
+      "usage": "Soft spray mist. Big-splash haze, waterfall spray, high-speed fall clouds."
+    },
+    {
+      "name": "ripple_ring",
+      "file": "textures/ripple_ring.png",
+      "category": "water",
+      "kind": "particle",
+      "size": [
+        512,
+        512
+      ],
+      "tintable": true,
+      "usage": "Soft expanding ripple. Lay flat on the water (Orientation = VelocityPerpendicular, emit upward)."
+    },
+    {
+      "name": "shockwave_ring",
+      "file": "textures/shockwave_ring.png",
+      "category": "water",
+      "kind": "particle",
+      "size": [
+        512,
+        512
+      ],
+      "tintable": true,
+      "usage": "Bright cartoon shockwave with toon band. Impact shockwave (flat), egg burst, level-up."
+    },
+    {
+      "name": "splash_crown3d_flipbook",
+      "file": "textures/splash_crown3d_flipbook.png",
+      "category": "water",
+      "kind": "flipbook",
+      "size": [
+        1024,
+        1024
+      ],
+      "tintable": true,
+      "usage": "Blender-rendered 3/4-view water crown rising, flinging droplets and collapsing (grey, tintable). Grid4x4 OneShot, billboard at the impact point. The hero splash layer.",
+      "flipbook": "Grid4x4",
+      "frames": 16
+    },
+    {
+      "name": "splash_crown_flipbook",
+      "file": "textures/splash_crown_flipbook.png",
+      "category": "water",
+      "kind": "flipbook",
+      "size": [
+        1024,
+        1024
+      ],
+      "tintable": true,
+      "usage": "2D side-view water crown rising, flinging droplets, collapsing. Grid4x4 OneShot. (See splash_crown3d_flipbook for the Blender-rendered 3/4-view version.)",
+      "flipbook": "Grid4x4",
+      "frames": 16
+    },
+    {
+      "name": "splash_spray_burst",
+      "file": "textures/splash_spray_burst.png",
+      "category": "water",
+      "kind": "flipbook",
+      "size": [
+        1024,
+        1024
+      ],
+      "tintable": true,
+      "usage": "Droplet fan bursting up and out. FlipbookLayout Grid4x4, FlipbookMode OneShot. Emit 1-3 large particles at impact (Size 6-30 depending on splash power).",
+      "flipbook": "Grid4x4",
+      "frames": 16
+    },
+    {
+      "name": "water_caustics_tile",
+      "file": "textures/water_caustics_tile.png",
+      "category": "water",
+      "kind": "tile",
+      "size": [
+        512,
+        512
+      ],
+      "tintable": true,
+      "usage": "Seamless caustic light network (white). Two Texture objects on the pool floor scrolling in different directions (OffsetStudsU/V), Transparency 0.4: instantly beautiful pools."
+    },
+    {
+      "name": "water_column_flipbook",
+      "file": "textures/water_column_flipbook.png",
+      "category": "water",
+      "kind": "flipbook",
+      "size": [
+        512,
+        1024
+      ],
+      "tintable": true,
+      "usage": "Tall water jet that shoots up and pinches into blobs (1:2 frames). Grid4x4 OneShot. Mid/late-game splash layer 4; use 3-6 around the impact for Massive splashes.",
+      "flipbook": "Grid4x4",
+      "frames": 16
+    },
+    {
+      "name": "water_droplet",
+      "file": "textures/water_droplet.png",
+      "category": "water",
+      "kind": "particle",
+      "size": [
+        256,
+        256
+      ],
+      "tintable": true,
+      "usage": "Single cartoon droplet. Splash spray, falling drops (Orientation = VelocityParallel)."
+    },
+    {
+      "name": "water_droplets_variants",
+      "file": "textures/water_droplets_variants.png",
+      "category": "water",
+      "kind": "flipbook",
+      "size": [
+        512,
+        512
+      ],
+      "tintable": true,
+      "usage": "4 droplet shapes. FlipbookLayout Grid2x2, FlipbookMode Random, FlipbookStartRandom = true, FlipbookFramerate 0 for a random static shape per particle.",
+      "flipbook": "Grid2x2",
+      "frames": 4
+    },
+    {
+      "name": "air_ring",
+      "file": "textures/air_ring.png",
+      "category": "wind",
+      "kind": "particle",
+      "size": [
+        512,
+        512
+      ],
+      "tintable": true,
+      "usage": "Motion-blurred air ring. Spawn flat around a fast-falling player every ~0.15s and scale up."
+    },
+    {
+      "name": "energy_streak",
+      "file": "textures/energy_streak.png",
+      "category": "wind",
+      "kind": "particle",
+      "size": [
+        512,
+        128
+      ],
+      "tintable": true,
+      "usage": "Hot-core energy streak. High/Extreme wind tier, Meteor Cannonball, launch boost."
+    },
+    {
+      "name": "lightning_variants",
+      "file": "textures/lightning_variants.png",
+      "category": "wind",
+      "kind": "flipbook",
+      "size": [
+        512,
+        512
+      ],
+      "tintable": true,
+      "usage": "4 forked bolts. Grid2x2 Random + StartRandom, Framerate 0..30 for flicker. Extreme wind tier, Mythic hatch, rebirth.",
+      "flipbook": "Grid2x2",
+      "frames": 4
+    },
+    {
+      "name": "speed_lines_overlay",
+      "file": "textures/speed_lines_overlay.png",
+      "category": "wind",
+      "kind": "screen",
+      "size": [
+        1024,
+        1024
+      ],
+      "tintable": true,
+      "usage": "Anime speed lines with a clear centre. Full-screen ImageLabel (ScaleType Stretch) faded in by fall speed; rotate slightly every frame for energy."
+    },
+    {
+      "name": "wind_curl_flipbook",
+      "file": "textures/wind_curl_flipbook.png",
+      "category": "wind",
+      "kind": "flipbook",
+      "size": [
+        1024,
+        1024
+      ],
+      "tintable": true,
+      "usage": "Cartoon wind stroke that travels and curls. Grid4x4 OneShot. Sky world ambience, launch puffs.",
+      "flipbook": "Grid4x4",
+      "frames": 16
+    },
+    {
+      "name": "wind_streak",
+      "file": "textures/wind_streak.png",
+      "category": "wind",
+      "kind": "particle",
+      "size": [
+        512,
+        128
+      ],
+      "tintable": true,
+      "usage": "Tapered air streak (head on the right). ParticleEmitter with Orientation = VelocityParallel around a falling player; also a Beam texture."
+    },
+    {
+      "name": "wind_swirl_strip",
+      "file": "textures/wind_swirl_strip.png",
+      "category": "wind",
+      "kind": "trail",
+      "size": [
+        512,
+        128
+      ],
+      "tintable": true,
+      "usage": "Seamless (horizontal) wavy wind bands. Beam texture with TextureMode Wrap + TextureSpeed for spiralling wind around the player; texture for the wind_spiral mesh."
+    }
+  ],
+  "meshes": [
+    {
+      "name": "aura_shell",
+      "file": "meshes/aura_shell.obj",
+      "category": "auras",
+      "kind": "mesh",
+      "triangles": 1536,
+      "usage": "Open flame-shaped shell (radius 1, height 3.2), cylindrical UVs. TextureID = aura_wisp_strip, Transparency 0.2, Material Neon/ForceField, spin slowly around the player. Double-sided."
+    },
+    {
+      "name": "diving_board",
+      "file": "meshes/diving_board.obj",
+      "category": "boards",
+      "kind": "mesh",
+      "triangles": 1308,
+      "usage": "Studded diving board plank, 16 x 4 x 0.6 studs (+0.2 studs), length along X. Planar top-down UVs: TextureID = any board_* skin. Pivot at centre; hinge end at -X."
+    },
+    {
+      "name": "egg",
+      "file": "meshes/egg.obj",
+      "category": "eggs",
+      "kind": "mesh",
+      "triangles": 4900,
+      "usage": "Smooth egg (2.4 x 3 x 2.4 studs), spherical UVs. TextureID = egg_crack_decal for a cracked overlay (second, slightly larger MeshPart), or tint via Color."
+    },
+    {
+      "name": "egg_shell_bottom",
+      "file": "meshes/egg_shell_bottom.obj",
+      "category": "eggs",
+      "kind": "mesh",
+      "triangles": 5600,
+      "usage": "Lower shell half with zig-zag edge. Stays, wobbles, fades at the burst."
+    },
+    {
+      "name": "egg_shell_top",
+      "file": "meshes/egg_shell_top.obj",
+      "category": "eggs",
+      "kind": "mesh",
+      "triangles": 5600,
+      "usage": "Upper shell half with zig-zag break edge and thickness. Fly up/out at the burst."
+    },
+    {
+      "name": "pet_axolotl",
+      "file": "meshes/pet_axolotl.obj",
+      "category": "pets",
+      "kind": "mesh",
+      "triangles": 3862,
+      "usage": "Soft toy Axolotl body (voxel-remeshed, eyes included), front = -Z. Pair with the matching pet_<Id> texture. Replaces the part-built pet in EggModels.",
+      "shape": "Axolotl"
+    },
+    {
+      "name": "pet_blob",
+      "file": "meshes/pet_blob.obj",
+      "category": "pets",
+      "kind": "mesh",
+      "triangles": 3554,
+      "usage": "Soft toy Blob body (voxel-remeshed, eyes included), front = -Z. Pair with the matching pet_<Id> texture. Replaces the part-built pet in EggModels.",
+      "shape": "Blob"
+    },
+    {
+      "name": "pet_crab",
+      "file": "meshes/pet_crab.obj",
+      "category": "pets",
+      "kind": "mesh",
+      "triangles": 3970,
+      "usage": "Soft toy Crab body (voxel-remeshed, eyes included), front = -Z. Pair with the matching pet_<Id> texture. Replaces the part-built pet in EggModels.",
+      "shape": "Crab"
+    },
+    {
+      "name": "pet_duck",
+      "file": "meshes/pet_duck.obj",
+      "category": "pets",
+      "kind": "mesh",
+      "triangles": 4618,
+      "usage": "Soft toy Duck body (voxel-remeshed, eyes included), front = -Z. Pair with the matching pet_<Id> texture. Replaces the part-built pet in EggModels.",
+      "shape": "Duck"
+    },
+    {
+      "name": "pet_fish",
+      "file": "meshes/pet_fish.obj",
+      "category": "pets",
+      "kind": "mesh",
+      "triangles": 3358,
+      "usage": "Soft toy Fish body (voxel-remeshed, eyes included), front = -Z. Pair with the matching pet_<Id> texture. Replaces the part-built pet in EggModels.",
+      "shape": "Fish"
+    },
+    {
+      "name": "pet_jelly",
+      "file": "meshes/pet_jelly.obj",
+      "category": "pets",
+      "kind": "mesh",
+      "triangles": 3390,
+      "usage": "Soft toy Jelly body (voxel-remeshed, eyes included), front = -Z. Pair with the matching pet_<Id> texture. Replaces the part-built pet in EggModels.",
+      "shape": "Jelly"
+    },
+    {
+      "name": "pet_penguin",
+      "file": "meshes/pet_penguin.obj",
+      "category": "pets",
+      "kind": "mesh",
+      "triangles": 3726,
+      "usage": "Soft toy Penguin body (voxel-remeshed, eyes included), front = -Z. Pair with the matching pet_<Id> texture. Replaces the part-built pet in EggModels.",
+      "shape": "Penguin"
+    },
+    {
+      "name": "pet_turtle",
+      "file": "meshes/pet_turtle.obj",
+      "category": "pets",
+      "kind": "mesh",
+      "triangles": 4366,
+      "usage": "Soft toy Turtle body (voxel-remeshed, eyes included), front = -Z. Pair with the matching pet_<Id> texture. Replaces the part-built pet in EggModels.",
+      "shape": "Turtle"
+    },
+    {
+      "name": "pet_whale",
+      "file": "meshes/pet_whale.obj",
+      "category": "pets",
+      "kind": "mesh",
+      "triangles": 5518,
+      "usage": "Soft toy Whale body (voxel-remeshed, eyes included), front = -Z. Pair with the matching pet_<Id> texture. Replaces the part-built pet in EggModels.",
+      "shape": "Whale"
+    },
+    {
+      "name": "planet_ring",
+      "file": "meshes/planet_ring.obj",
+      "category": "planets",
+      "kind": "mesh",
+      "triangles": 192,
+      "usage": "Flat planet ring (inner 1.35, outer 2.3): U = radius, so TextureID = planet_ring_strip. Double-sided; tilt ~20 degrees."
+    },
+    {
+      "name": "planet_sphere",
+      "file": "meshes/planet_sphere.obj",
+      "category": "planets",
+      "kind": "mesh",
+      "triangles": 2208,
+      "usage": "UV sphere (radius 1) with equirectangular UVs: TextureID = any planet_* texture. Scale up to 100-2000 studs for the Galaxy world skyline; spin slowly."
+    },
+    {
+      "name": "gem",
+      "file": "meshes/gem.obj",
+      "category": "rewards",
+      "kind": "mesh",
+      "triangles": 32,
+      "usage": "Faceted gem (diameter 2). Gem rewards; Material Glass/Neon, any colour."
+    },
+    {
+      "name": "stud_coin",
+      "file": "meshes/stud_coin.obj",
+      "category": "rewards",
+      "kind": "mesh",
+      "triangles": 820,
+      "usage": "Stud coin (diameter 2, faces front/back). Coin bursts and pickups; Material Metal, Color gold."
+    },
+    {
+      "name": "splash_crown",
+      "file": "meshes/splash_crown.obj",
+      "category": "water",
+      "kind": "mesh",
+      "triangles": 6120,
+      "usage": "Stylised water crown with droplets (radius ~1.6, height ~1). MeshPart, Material Glass or SmoothPlastic + Transparency 0.15, tween Size up and Transparency to 1 at impact."
+    },
+    {
+      "name": "water_column",
+      "file": "meshes/water_column.obj",
+      "category": "water",
+      "kind": "mesh",
+      "triangles": 2376,
+      "usage": "Water jet with head blob (height ~5.5). Scale Y from 0 to full over 0.25s at impact, then fade. Use several for Massive splashes."
+    },
+    {
+      "name": "water_wave_ring",
+      "file": "meshes/water_wave_ring.obj",
+      "category": "water",
+      "kind": "mesh",
+      "triangles": 1920,
+      "usage": "Raised circular wave crest (radius 1). Lay on the water, tween Size outward + fade: the expanding shockwave wave. Planar UVs, so shockwave_ring/ripple_ring textures also fit."
+    },
+    {
+      "name": "wind_ring",
+      "file": "meshes/wind_ring.obj",
+      "category": "wind",
+      "kind": "mesh",
+      "triangles": 1024,
+      "usage": "Thin air ring (radius 1). Spawn around a fast fall, tween Size + fade."
+    },
+    {
+      "name": "wind_spiral",
+      "file": "meshes/wind_spiral.obj",
+      "category": "wind",
+      "kind": "mesh",
+      "triangles": 320,
+      "usage": "2.5-turn helix ribbon (radius 1.3, height 4), U runs along the ribbon (tiles 4x). Weld around the falling player, spin it, TextureID = wind_swirl_strip / trail textures. Double-sided needed: set the MeshPart's DoubleSided in the importer."
+    }
+  ]
+}

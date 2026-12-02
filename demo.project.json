@@ -8,6 +8,9 @@
       },
       "Eggs": {
         "$path": "src/shared/Eggs"
+      },
+      "VFX": {
+        "$path": "src/shared/VFX"
       }
     },
     "ServerScriptService": {
@@ -28,6 +31,9 @@
         },
         "Eggs": {
           "$path": "src/client/Eggs"
+        },
+        "VFXPlayground": {
+          "$path": "src/demo/VFXPlayground.client.luau"
         }
       }
     },

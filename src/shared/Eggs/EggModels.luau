@@ -189,7 +189,47 @@ function Builders.Jelly(m, pet)
 	return body
 end
 
+-- Optional VFX pack: soft-toy pet meshes (vfx/meshes/pet_<shape>.obj) + baked textures.
+local VFX: any = nil
+do
+	local folder = ReplicatedStorage:FindFirstChild("VFX")
+	local mod = folder and folder:FindFirstChild("VFX")
+	if mod and mod:IsA("ModuleScript") then
+		local ok, result = pcall(require, mod)
+		VFX = if ok then result else nil
+	end
+end
+
+local function packPet(petId: string, pet: Config.Pet): Model?
+	if not VFX then
+		return nil
+	end
+	local mesh = VFX.Mesh("pet_" .. pet.Shape:lower())
+	local texture = VFX.Texture("pet_" .. petId)
+	if not (mesh and texture) then
+		if mesh then
+			mesh:Destroy()
+		end
+		return nil
+	end
+	mesh.Name = "Body"
+	mesh.TextureID = texture
+	mesh.Color = Color3.new(1, 1, 1)
+	mesh.Material = Enum.Material.SmoothPlastic
+	local m = Instance.new("Model")
+	m.Name = petId
+	mesh.CFrame = CFrame.new()
+	mesh.Parent = m
+	m.PrimaryPart = mesh
+	prepare(m)
+	return m
+end
+
 function EggModels.BuildPet(petId: string): Model
+	local fromPack = Config.Pets[petId] and packPet(petId, Config.Pets[petId])
+	if fromPack then
+		return fromPack
+	end
 	local custom = ReplicatedStorage:FindFirstChild("PetModels")
 	local template = custom and custom:FindFirstChild(petId)
 	if template and template:IsA("Model") then

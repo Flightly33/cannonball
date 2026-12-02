@@ -32,3 +32,9 @@ J
 rojo build "$tmp/eggs_shared.project.json" -o dist/ReplicatedStorage_Eggs.rbxm
 rojo build "$tmp/eggs_server.project.json" -o dist/ServerScriptService_Eggs.rbxm
 rojo build "$tmp/eggs_client.project.json" -o dist/StarterPlayerScripts_Eggs.rbxm
+
+# VFX library (ReplicatedStorage.VFX)
+cat > "$tmp/vfx.project.json" <<J
+{ "name": "VFX", "tree": { "\$path": "$PWD/src/shared/VFX" } }
+J
+rojo build "$tmp/vfx.project.json" -o dist/ReplicatedStorage_VFX.rbxm
